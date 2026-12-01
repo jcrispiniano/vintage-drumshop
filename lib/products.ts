@@ -714,15 +714,15 @@ export function formatPrice(price: number): string {
 }
 
 // Condições comerciais exibidas na loja (benefícios, cards, carrinho e orçamentos).
-// Black November: 10% no Pix ou até 10x sem juros. Fora da campanha a loja usa 5% / 6x
-// (troque os números abaixo e `campaign` para null para voltar).
+// Condição normal da loja: 5% no Pix ou até 6x sem juros. Em campanha, troque os números abaixo
+// e preencha `campaign` (na Black November foram 10% / 10x).
 export const paymentTerms = {
-  pixDiscount: 0.10,
-  maxInstallments: 10,
+  pixDiscount: 0.05,
+  maxInstallments: 6,
 };
 
 /** Campanha ativa: aparece na barra do topo, no banner da home e na faixa de benefícios. */
-export const campaign: { name: string; until: string } | null = { name: 'Black November', until: '30/11' };
+export const campaign: { name: string; until: string } | null = null;
 
 /** Rótulo único da condição do Pix, usado em toda a loja (o desconto vale só no Pix). */
 export const pixOffLabel = `${Math.round(paymentTerms.pixDiscount * 100)}% OFF`;

@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     default: 'Vintage Drum Shop | Pratos Istanbul Agop, baquetas Wincent e baterias',
     template: '%s',
   },
-  description: 'Loja de bateria em São Paulo: pratos Istanbul Agop (chimbal, crash, ride), baquetas Wincent e Dynabeat, caixas e baterias. 10% no Pix ou 10x sem juros. Enviamos para todo o Brasil.',
+  description: 'Loja de bateria em São Paulo: pratos Istanbul Agop (chimbal, crash, ride), baquetas Wincent e Dynabeat, caixas e baterias. 5% no Pix ou 6x sem juros. Enviamos para todo o Brasil.',
   keywords: 'pratos istanbul agop, chimbal, hi-hat, crash, ride, baquetas wincent, baquetas dynabeat, caixa de bateria, bateria, drum shop, loja de bateria são paulo',
   applicationName: 'Vintage Drum Shop',
   ...(!isProductionSite && { robots: { index: false, follow: false } }),
