@@ -23,7 +23,7 @@ export const SECTIONS: Record<string, Section> = {
   pratos: {
     path: '/pratos', name: 'Pratos', match: cat('pratos'),
     title: 'Pratos Istanbul Agop: chimbal (hi-hat), crash, ride e sets | Vintage Drum Shop',
-    description: 'Pratos (cymbals) Istanbul Agop feitos à mão na Turquia: chimbal / hi-hat, crash, ride, splash, china e sets de pratos Xist, Traditional e 30th Anniversary. 10% no Pix ou 10x sem juros.',
+    description: 'Pratos (cymbals) Istanbul Agop feitos à mão na Turquia: chimbal / hi-hat, crash, ride, splash, china e sets de pratos Xist, Traditional e 30th Anniversary. 5% no Pix ou 6x sem juros.',
   },
   baquetas: {
     path: '/baquetas', name: 'Baquetas', match: cat('baquetas'),
@@ -33,12 +33,12 @@ export const SECTIONS: Record<string, Section> = {
   caixas: {
     path: '/caixas', name: 'Caixas', match: cat('caixas'),
     title: 'Caixas de bateria (snare) Pinguim | Vintage Drum Shop',
-    description: 'Caixas de bateria (snare drums) Pinguim em alumínio, latão e cobre martelado, de 13" a 14". 10% no Pix ou 10x sem juros, envio para todo o Brasil.',
+    description: 'Caixas de bateria (snare drums) Pinguim em alumínio, latão e cobre martelado, de 13" a 14". 5% no Pix ou 6x sem juros, envio para todo o Brasil.',
   },
   baterias: {
     path: '/baterias', name: 'Baterias', match: cat('baterias'),
     title: 'Baterias acústicas DW e Pinguim (drum kits) | Vintage Drum Shop',
-    description: 'Baterias acústicas completas (drum kits) DW e Pinguim: bumbo, tons, surdo e caixa. Compre com 10% no Pix ou 10x sem juros.',
+    description: 'Baterias acústicas completas (drum kits) DW e Pinguim: bumbo, tons, surdo e caixa. Compre com 5% no Pix ou 6x sem juros.',
   },
   acessorios: {
     path: '/acessorios', name: 'Acessórios', match: cat('acessorios'),
