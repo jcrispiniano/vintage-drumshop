@@ -4,7 +4,7 @@ import SmartImage from '@/components/SmartImage';
 import { ShoppingCart, Heart, Search, Menu, Instagram } from 'lucide-react';
 import Link from 'next/link';
 import { useCallback, useState } from 'react';
-import { Product, campaign, formatPrice, contactInfo, productImage, productPath, pixPrice, soldOutLast } from '@/lib/products';
+import { Product, campaign, formatPrice, contactInfo, headerLogo, productImage, productPath, pixPrice, soldOutLast } from '@/lib/products';
 import { useProductsStore } from '@/lib/productsStore';
 import { searchScore } from '@/lib/productText';
 import { useRouter } from 'next/navigation';
@@ -167,7 +167,7 @@ export default function Header() {
 
           <Link href="/" className="flex-shrink-0" aria-label="Vintage Drum Shop — página inicial">
             <SmartImage
-              src="/logo-vintage-header.png"
+              src={headerLogo}
               alt="Vintage Drum Shop"
               width={89}
               height={68}

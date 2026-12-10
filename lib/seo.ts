@@ -32,13 +32,13 @@ export const SECTIONS: Record<string, Section> = {
   },
   caixas: {
     path: '/caixas', name: 'Caixas', match: cat('caixas'),
-    title: 'Caixas de bateria (snare) Pinguim | Vintage Drum Shop',
-    description: `Caixas de bateria (snare drums) Pinguim em alumínio, latão e cobre martelado, de 13" a 14". ${paymentTermsText}, envio para todo o Brasil.`,
+    title: 'Caixas de bateria (snare) Pearl, HardBeat e Pinguim | Vintage Drum Shop',
+    description: `Caixas de bateria (snare drums) Pearl, HardBeat e Pinguim, de 10" a 14": madeira, aço, alumínio e cobre martelado. ${paymentTermsText}, envio para todo o Brasil.`,
   },
   baterias: {
     path: '/baterias', name: 'Baterias', match: cat('baterias'),
-    title: 'Baterias acústicas DW e Pinguim (drum kits) | Vintage Drum Shop',
-    description: `Baterias acústicas completas (drum kits) DW e Pinguim: bumbo, tons, surdo e caixa. Compre com ${paymentTermsText}.`,
+    title: 'Baterias acústicas Pearl, DW e Pinguim (drum kits) | Vintage Drum Shop',
+    description: `Baterias acústicas completas (drum kits) Pearl, DW e Pinguim: bumbo, tons, surdo e caixa. Compre com ${paymentTermsText}.`,
   },
   acessorios: {
     path: '/acessorios', name: 'Acessórios', match: cat('acessorios'),

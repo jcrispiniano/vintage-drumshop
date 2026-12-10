@@ -737,6 +737,9 @@ export type Campaign = {
  */
 export const campaign: Campaign | null = { name: 'Natal Vintage', until: '24/12', theme: 'natal' };
 
+/** Logo do cabeçalho: no Natal, a versão com gorro de Papai Noel no chimbal. */
+export const headerLogo = campaign?.theme === 'natal' ? '/logo-vintage-header-natal.png' : '/logo-vintage-header.png';
+
 /** Condição em uma frase, para as descrições do Google: "10% no Pix ou 10x sem juros". */
 export const paymentTermsText = `${Math.round(paymentTerms.pixDiscount * 100)}% no Pix ou ${paymentTerms.maxInstallments}x sem juros`;
 

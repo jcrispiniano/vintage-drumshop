@@ -14,7 +14,7 @@ import { brandLabel } from '@/lib/brands'
 // Mallets e vassourinhas são baquetas; Wincent e Dynabeat são marcas.
 
 // Marcas que a loja vende primeiro; as outras ficam num grupo à parte para um produto novo
-const SHOP_BRANDS = ['istanbul', 'wincent', 'dynabeat', 'pinguim', 'pearl', 'dw', 'torelli', 'tunebot', 'rockkey', 'outro']
+const SHOP_BRANDS = ['istanbul', 'wincent', 'dynabeat', 'pinguim', 'pearl', 'hardbeat', 'dw', 'torelli', 'tunebot', 'rockkey', 'outro']
 const OTHER_BRANDS = ['evans', 'remo', 'tama', 'mapex', 'yamaha', 'sonor', 'gretsch', 'ludwig', 'zildjian', 'sabian', 'meinl']
 
 /** Aceita "1.299,90", "1299,9", "1299.90" ou "R$ 1.299": devolve número ou NaN */
