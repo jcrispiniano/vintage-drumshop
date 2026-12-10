@@ -167,12 +167,12 @@ export default function Header() {
 
           <Link href="/" className="flex-shrink-0" aria-label="Vintage Drum Shop — página inicial">
             <SmartImage
-              src={headerLogo}
+              src={headerLogo.src}
               alt="Vintage Drum Shop"
-              width={89}
-              height={68}
+              width={headerLogo.width}
+              height={headerLogo.height}
               loading="eager"
-              className="h-12 w-auto md:h-[68px]"
+              className={headerLogo.className}
             />
           </Link>
 

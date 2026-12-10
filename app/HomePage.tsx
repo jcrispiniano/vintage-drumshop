@@ -46,23 +46,26 @@ function CampaignBanner({ campaign, hasOffers }: { campaign: Campaign & { banner
   const offersHref = hasOffers ? '#ofertas' : '#categorias';
   return (
     <section aria-label={campaign.name} className="border-b-[3px] border-gold bg-campaign">
-      <a
-        href={offersHref}
-        className="relative block aspect-[4/3] w-full overflow-hidden md:aspect-auto md:h-[max(min(calc(100svh-17.5rem),55.8vw),42vw)]"
-      >
-        <SmartImage
-          src={campaign.banner.src}
-          alt={campaign.banner.alt}
-          fill
-          preload
-          fetchPriority="high"
-          sizes="100vw"
-          className="object-cover object-[100%_50%] md:object-top"
-        />
-        {/* A base da arte se funde na faixa de condições logo abaixo */}
-        <span className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-campaign to-transparent md:h-24" aria-hidden />
+      {/* Celular: quadro 4:3 alinhado à direita, onde estão o título e a promoção da arte.
+          Desktop: a arte inteira (16:9) cabendo na primeira dobra, centralizada sobre o fundo escuro das bordas dela */}
+      <a href={offersHref} className="block bg-[#0E0806]">
+        <span className="relative mx-auto block aspect-[4/3] w-full overflow-hidden md:aspect-video md:h-[min(56.25vw,calc(100svh-10.5rem))] md:w-auto md:max-w-full">
+          <SmartImage
+            src={campaign.banner.src}
+            alt={campaign.banner.alt}
+            fill
+            preload
+            fetchPriority="high"
+            sizes="100vw"
+            className="object-cover object-[100%_50%] md:object-center"
+          />
+          {/* As laterais da arte se fundem no fundo quando a tela é mais larga que ela */}
+          <span className="pointer-events-none absolute inset-y-0 left-0 hidden w-16 bg-gradient-to-r from-[#0E0806] to-transparent md:block" aria-hidden />
+          <span className="pointer-events-none absolute inset-y-0 right-0 hidden w-16 bg-gradient-to-l from-[#0E0806] to-transparent md:block" aria-hidden />
+        </span>
       </a>
       {/* Faixa da capa: a frase da loja, as condições e as ações. Durante a campanha ela substitui o banner principal */}
+      <div className="neve border-t-[3px] border-gold">
       <div className="container mx-auto flex flex-col gap-5 px-4 py-6 md:flex-row md:items-center md:justify-between md:py-7">
         <div className="grid gap-2 text-center md:text-left">
           <h1 className="font-display text-[1.75rem] font-semibold uppercase leading-[1.1] text-white md:text-4xl">
@@ -89,6 +92,7 @@ function CampaignBanner({ campaign, hasOffers }: { campaign: Campaign & { banner
             <MessageCircle size={18} aria-hidden /> Fale com a loja
           </a>
         </div>
+      </div>
       </div>
     </section>
   );

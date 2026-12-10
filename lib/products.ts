@@ -735,10 +735,23 @@ export type Campaign = {
  * Campanha ativa: barra do topo, capa da home, faixa de benefícios e quadro do produto.
  * null = sem campanha (volte também `paymentTerms` para 5% / 6x).
  */
-export const campaign: Campaign | null = { name: 'Natal Vintage', until: '24/12', theme: 'natal' };
+export const campaign: Campaign | null = {
+  name: 'Natal Vintage',
+  until: '24/12',
+  theme: 'natal',
+  banner: {
+    src: '/fotos/natal-banner-pearl.jpg',
+    alt: 'Natal na Vintage Drum Shop: promoção de até 10x sem juros. Bateria Pearl azul no palco, com árvore de Natal e presentes. Renove seu setup!',
+  },
+};
 
-/** Logo do cabeçalho: no Natal, a versão com gorro de Papai Noel no chimbal. */
-export const headerLogo = campaign?.theme === 'natal' ? '/logo-vintage-header-natal.png' : '/logo-vintage-header.png';
+/**
+ * Logo do cabeçalho: no Natal, a versão com gorro de Papai Noel no prato de ataque.
+ * O gorro deixa a imagem mais alta, então ela ganha um pouco de altura para a logo não encolher.
+ */
+export const headerLogo = campaign?.theme === 'natal'
+  ? { src: '/logo-vintage-header-natal.png', width: 88, height: 75, className: 'h-[53px] w-auto md:h-[75px]' }
+  : { src: '/logo-vintage-header.png', width: 89, height: 68, className: 'h-12 w-auto md:h-[68px]' };
 
 /** Condição em uma frase, para as descrições do Google: "10% no Pix ou 10x sem juros". */
 export const paymentTermsText = `${Math.round(paymentTerms.pixDiscount * 100)}% no Pix ou ${paymentTerms.maxInstallments}x sem juros`;
