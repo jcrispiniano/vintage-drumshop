@@ -370,17 +370,18 @@ export default function ProdutoClient({ product }: { product: Product }) {
               </>
             )}
 
-            {/* Na campanha as condições ganham o painel preto da Black November (sem repetir a lista) */}
+            {/* Na campanha as condições ganham o painel da campanha (cor do tema) */}
             <div className={promo ? 'mt-6 rounded-xl bg-campaign px-5 py-4 text-on-dark-soft' : 'mt-6'}>
               {promo && (
                 <p className="mb-3 font-display text-lg font-semibold uppercase leading-none tracking-wide text-gold">{promo.name} · até {promo.until}</p>
               )}
-              <ul className={`space-y-3 text-sm ${promo ? '' : 'text-ink-soft'}`}>
+              <ul className={`grid gap-3 text-sm ${promo ? '' : 'text-ink-soft'}`}>
                 <li className="flex items-center gap-3">
                   <BadgePercent size={18} className={promo ? 'text-gold' : 'text-primary'} aria-hidden />
                   <span><strong className={promo ? 'text-white' : 'text-ink'}>{pixOffLabel}</strong> pagando no Pix</span>
                 </li>
-                <li className="flex items-center gap-3">
+                {/* Na campanha o parcelamento é a condição especial e vem primeiro */}
+                <li className={`flex items-center gap-3 ${promo ? 'order-first' : ''}`}>
                   <CreditCard size={18} className={promo ? 'text-gold' : 'text-primary'} aria-hidden />
                   <span>Até <strong className={promo ? 'text-white' : 'text-ink'}>{paymentTerms.maxInstallments}x sem juros</strong> no cartão de crédito</span>
                 </li>

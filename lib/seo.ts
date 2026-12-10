@@ -38,7 +38,7 @@ export const SECTIONS: Record<string, Section> = {
   baterias: {
     path: '/baterias', name: 'Baterias', match: cat('baterias'),
     title: 'Baterias acústicas Pearl, DW e Pinguim (drum kits) | Vintage Drum Shop',
-    description: `Baterias acústicas completas (drum kits) Pearl, DW e Pinguim: bumbo, tons, surdo e caixa. Compre com ${paymentTermsText}.`,
+    description: `Baterias acústicas completas (drum kits) Pearl, DW e Pinguim: bumbo, tons, surdo e caixa. ${paymentTermsText}.`,
   },
   acessorios: {
     path: '/acessorios', name: 'Acessórios', match: cat('acessorios'),

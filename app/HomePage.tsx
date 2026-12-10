@@ -72,8 +72,8 @@ function CampaignBanner({ campaign, hasOffers }: { campaign: Campaign & { banner
             Vintage, <span className="text-gold">porque clássico</span> é eterno
           </h1>
           <p className="text-sm text-on-dark-soft md:text-base">
-            <strong className="font-semibold text-gold">{pixOffLabel} no Pix</strong> ou até{' '}
-            <strong className="font-semibold text-white">{paymentTerms.maxInstallments}x sem juros</strong> no cartão, até {campaign.until}.
+            Até <strong className="font-semibold text-gold">{paymentTerms.maxInstallments}x sem juros</strong> no cartão ou{' '}
+            <strong className="font-semibold text-white">{pixOffLabel} no Pix</strong>, até {campaign.until}.
           </p>
         </div>
         <div className="flex flex-wrap justify-center gap-3 md:flex-nowrap md:justify-end">

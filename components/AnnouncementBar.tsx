@@ -10,13 +10,13 @@ const messages: { key: string; text: string; node: ReactNode }[] = [
   ...(campaign
     ? [{
         key: 'campanha',
-        text: `${campaign.name}: ${pixOffLabel} no Pix ou até ${paymentTerms.maxInstallments}x sem juros, até ${campaign.until}`,
+        text: `${campaign.name}: até ${paymentTerms.maxInstallments}x sem juros no cartão ou ${pixOffLabel} no Pix, até ${campaign.until}`,
         node: (
           <>
             {campaign.theme === 'natal' && <Gift size={15} className="-mt-0.5 mr-1.5 inline text-gold" aria-hidden />}
             <strong className="font-bold uppercase tracking-widest text-gold">{campaign.name}</strong>
-            <span className="sm:hidden"> · {Math.round(paymentTerms.pixDiscount * 100)}% Pix · {paymentTerms.maxInstallments}x sem juros</span>
-            <span className="hidden sm:inline"> · {pixOffLabel} no Pix ou até {paymentTerms.maxInstallments}x sem juros · até {campaign.until}</span>
+            <span className="sm:hidden"> · até <strong className="font-bold">{paymentTerms.maxInstallments}x sem juros</strong></span>
+            <span className="hidden sm:inline"> · até <strong className="font-bold">{paymentTerms.maxInstallments}x sem juros</strong> no cartão ou {pixOffLabel} no Pix · até {campaign.until}</span>
           </>
         ),
       }]

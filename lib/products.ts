@@ -714,10 +714,10 @@ export function formatPrice(price: number): string {
 }
 
 // Condições comerciais exibidas na loja (benefícios, cards, carrinho, orçamentos e descrições do Google).
-// Condição normal da loja: 5% no Pix ou até 6x sem juros. Nas campanhas (Black November, Natal)
-// são 10% / 10x: troque os números abaixo junto com `campaign`.
+// Condição normal da loja: 5% no Pix ou até 6x sem juros. Em campanha, troque os números abaixo
+// junto com `campaign` (Black November: 10% / 10x; Natal: Pix normal de 5% e até 10x sem juros).
 export const paymentTerms = {
-  pixDiscount: 0.10,
+  pixDiscount: 0.05,
   maxInstallments: 10,
 };
 
@@ -753,8 +753,8 @@ export const headerLogo = campaign?.theme === 'natal'
   ? { src: '/logo-vintage-header-natal.png', width: 88, height: 75, className: 'h-[53px] w-auto md:h-[75px]' }
   : { src: '/logo-vintage-header.png', width: 89, height: 68, className: 'h-12 w-auto md:h-[68px]' };
 
-/** Condição em uma frase, para as descrições do Google: "10% no Pix ou 10x sem juros". */
-export const paymentTermsText = `${Math.round(paymentTerms.pixDiscount * 100)}% no Pix ou ${paymentTerms.maxInstallments}x sem juros`;
+/** Condição em uma frase, para as descrições do Google: "Até 10x sem juros ou 5% no Pix". */
+export const paymentTermsText = `Até ${paymentTerms.maxInstallments}x sem juros ou ${Math.round(paymentTerms.pixDiscount * 100)}% no Pix`;
 
 /** Rótulo único da condição do Pix, usado em toda a loja (o desconto vale só no Pix). */
 export const pixOffLabel = `${Math.round(paymentTerms.pixDiscount * 100)}% OFF`;
