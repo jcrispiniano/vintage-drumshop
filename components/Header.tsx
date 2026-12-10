@@ -217,7 +217,7 @@ export default function Header() {
       </header>
 
       {/* Busca de largura total no mobile (padrão da referência) */}
-      <div className={`${campaign ? 'bg-ink' : 'bg-primary'} px-4 md:hidden`}>
+      <div className={`${campaign ? 'bg-campaign' : 'bg-primary'} px-4 md:hidden`}>
         <SearchBox variant="mobile" />
       </div>
     </>

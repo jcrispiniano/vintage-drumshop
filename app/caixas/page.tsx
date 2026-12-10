@@ -42,14 +42,9 @@ export default function CaixasPage() {
       <CategoryNav currentCategory="caixas" />
 
       {/* Hero */}
-      <section className="relative overflow-hidden border-b-[3px] border-brass py-14 text-white md:py-20">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('/fotos/banner-caixas.jpg')" }}
-        />
-        <div className="absolute inset-0 bg-[rgba(28,17,10,0.55)]" />
-        <div className="relative container mx-auto px-4 text-center">
-          <h1 className="category-hero__title">Caixas Pinguim</h1>
+      <section className="category-hero category-hero--photo" style={{ '--hero-img': "url('/fotos/banner-caixas.jpg')" } as React.CSSProperties}>
+        <div className="container mx-auto px-4 text-center">
+          <h1 className="category-hero__title text-balance">Caixas - A escolha ideal para o seu som está aqui</h1>
           <p className="category-hero__lead">
             Pinguim — fabricação nacional de alto desempenho
           </p>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { ProductDetails } from '@/lib/products';
 import SmartImage from '@/components/SmartImage';
 
@@ -9,6 +9,8 @@ type TabId = 'descricao' | 'caracteristicas' | 'ficha' | 'configuracoes' | 'avul
 /**
  * Abas da página do produto (no estilo das páginas da Pearl): cada aba só aparece
  * se o produto tiver aquele conteúdo. No celular as abas rolam na horizontal.
+ * A barra de abas fica presa logo abaixo do menu de categorias enquanto o visitante lê os detalhes,
+ * para trocar de aba sem voltar ao topo.
  */
 export default function ProductDetailsTabs({
   details,
@@ -30,10 +32,28 @@ export default function ProductDetailsTabs({
     ...(details.finishes?.length || details.palette ? [{ id: 'acabamentos' as const, label: 'Acabamentos' }] : []),
   ];
   const [tab, setTab] = useState<TabId>(tabs[1]?.id ?? 'descricao');
+  const barRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  // Trocou de aba com a barra presa (lendo o meio do conteúdo): leva ao começo da aba nova
+  const choose = (id: TabId) => {
+    setTab(id);
+    const bar = barRef.current?.getBoundingClientRect();
+    const panelTop = panelRef.current?.getBoundingClientRect().top;
+    if (!bar || panelTop === undefined || panelTop >= bar.bottom) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollBy({ top: panelTop - bar.bottom - 16, behavior: reduce ? 'auto' : 'smooth' });
+  };
 
   return (
-    <section aria-label="Detalhes do produto" className="mt-14 border-t-2 border-ink pt-6">
-      <div role="tablist" aria-label="Detalhes do produto" className="-mx-4 flex gap-1 overflow-x-auto px-4 scrollbar-hide md:mx-0 md:px-0">
+    <section aria-label="Detalhes do produto" className="mt-14 border-t-2 border-ink pt-4">
+      {/* Presa abaixo do cabeçalho (64/80 px) + menu de categorias (44 px), como os filtros das categorias */}
+      <div
+        ref={barRef}
+        role="tablist"
+        aria-label="Detalhes do produto"
+        className="sticky top-[108px] z-30 -mx-4 flex gap-1 overflow-x-auto border-b border-line bg-white px-4 py-2 scrollbar-hide md:top-[124px] md:mx-0 md:px-0"
+      >
         {tabs.map(t => (
           <button
             key={t.id}
@@ -42,7 +62,7 @@ export default function ProductDetailsTabs({
             id={`aba-${t.id}`}
             aria-selected={tab === t.id}
             aria-controls={`painel-${t.id}`}
-            onClick={() => setTab(t.id)}
+            onClick={() => choose(t.id)}
             className={`min-h-11 flex-shrink-0 rounded-full px-4 text-sm font-bold uppercase tracking-wide transition ${
               tab === t.id ? 'bg-ink text-white' : 'text-ink-soft ring-1 ring-line hover:text-ink hover:ring-ink/40'
             }`}
@@ -52,7 +72,7 @@ export default function ProductDetailsTabs({
         ))}
       </div>
 
-      <div role="tabpanel" id={`painel-${tab}`} aria-labelledby={`aba-${tab}`} className="mt-6">
+      <div ref={panelRef} role="tabpanel" id={`painel-${tab}`} aria-labelledby={`aba-${tab}`} className="mt-6">
         {tab === 'descricao' && (
           <p className="max-w-[65ch] whitespace-pre-line leading-relaxed text-ink-soft">{description}</p>
         )}

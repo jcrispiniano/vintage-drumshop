@@ -1,6 +1,7 @@
 'use client';
 
 import { ReactNode, useEffect, useState } from 'react';
+import { Gift } from 'lucide-react';
 import { campaign, paymentTerms, pixOffLabel } from '@/lib/products';
 
 const INTERVAL_MS = 3500;
@@ -12,6 +13,7 @@ const messages: { key: string; text: string; node: ReactNode }[] = [
         text: `${campaign.name}: ${pixOffLabel} no Pix ou até ${paymentTerms.maxInstallments}x sem juros, até ${campaign.until}`,
         node: (
           <>
+            {campaign.theme === 'natal' && <Gift size={15} className="-mt-0.5 mr-1.5 inline text-gold" aria-hidden />}
             <strong className="font-bold uppercase tracking-widest text-gold">{campaign.name}</strong>
             <span className="sm:hidden"> · {Math.round(paymentTerms.pixDiscount * 100)}% Pix · {paymentTerms.maxInstallments}x sem juros</span>
             <span className="hidden sm:inline"> · {pixOffLabel} no Pix ou até {paymentTerms.maxInstallments}x sem juros · até {campaign.until}</span>

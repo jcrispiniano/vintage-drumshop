@@ -713,16 +713,32 @@ export function formatPrice(price: number): string {
   });
 }
 
-// Condições comerciais exibidas na loja (benefícios, cards, carrinho e orçamentos).
-// Condição normal da loja: 5% no Pix ou até 6x sem juros. Em campanha, troque os números abaixo
-// e preencha `campaign` (na Black November foram 10% / 10x).
+// Condições comerciais exibidas na loja (benefícios, cards, carrinho, orçamentos e descrições do Google).
+// Condição normal da loja: 5% no Pix ou até 6x sem juros. Nas campanhas (Black November, Natal)
+// são 10% / 10x: troque os números abaixo junto com `campaign`.
 export const paymentTerms = {
-  pixDiscount: 0.05,
-  maxInstallments: 6,
+  pixDiscount: 0.10,
+  maxInstallments: 10,
 };
 
-/** Campanha ativa: aparece na barra do topo, no banner da home e na faixa de benefícios. */
-export const campaign: { name: string; until: string } | null = null;
+export type Campaign = {
+  name: string;
+  /** Último dia, como aparece no site ("24/12") */
+  until: string;
+  /** Classe do tema no <body>: cores e enfeites em app/globals.css */
+  theme: 'black-november' | 'natal';
+  /** Arte de capa da home (em public/fotos). Sem arte, a home mantém o carrossel com as cores da campanha */
+  banner?: { src: string; alt: string };
+};
+
+/**
+ * Campanha ativa: barra do topo, capa da home, faixa de benefícios e quadro do produto.
+ * null = sem campanha (volte também `paymentTerms` para 5% / 6x).
+ */
+export const campaign: Campaign | null = { name: 'Natal Vintage', until: '24/12', theme: 'natal' };
+
+/** Condição em uma frase, para as descrições do Google: "10% no Pix ou 10x sem juros". */
+export const paymentTermsText = `${Math.round(paymentTerms.pixDiscount * 100)}% no Pix ou ${paymentTerms.maxInstallments}x sem juros`;
 
 /** Rótulo único da condição do Pix, usado em toda a loja (o desconto vale só no Pix). */
 export const pixOffLabel = `${Math.round(paymentTerms.pixDiscount * 100)}% OFF`;

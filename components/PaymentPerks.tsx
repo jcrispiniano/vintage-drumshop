@@ -10,7 +10,12 @@ export default function PaymentPerks() {
   ];
 
   return (
-    <section aria-label="Condições de pagamento" className={campaign ? 'border-b-[3px] border-gold bg-ink' : 'border-b border-line bg-cream'}>
+    <section aria-label="Condições de pagamento" className={campaign ? 'neve border-b-[3px] border-gold bg-campaign' : 'border-b border-line bg-cream'}>
+      {campaign && (
+        <p className="container mx-auto px-4 pt-5 text-center font-display text-sm font-semibold uppercase tracking-[0.2em] text-gold md:pt-7 md:text-base">
+          {campaign.name} · condições especiais até {campaign.until}
+        </p>
+      )}
       <ul className={`container mx-auto grid grid-cols-3 divide-x px-2 py-5 md:px-4 md:py-7 ${campaign ? 'divide-white/15' : 'divide-line'}`}>
         {perks.map(({ icon: Icon, big, small }) => (
           <li key={big} className="flex flex-col items-center gap-1 px-2 text-center md:flex-row md:justify-center md:gap-4 md:text-left">

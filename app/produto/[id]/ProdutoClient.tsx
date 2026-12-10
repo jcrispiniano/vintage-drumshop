@@ -371,9 +371,9 @@ export default function ProdutoClient({ product }: { product: Product }) {
             )}
 
             {/* Na campanha as condições ganham o painel preto da Black November (sem repetir a lista) */}
-            <div className={promo ? 'mt-6 rounded-xl bg-ink px-5 py-4 text-on-dark-soft' : 'mt-6'}>
+            <div className={promo ? 'mt-6 rounded-xl bg-campaign px-5 py-4 text-on-dark-soft' : 'mt-6'}>
               {promo && (
-                <p className="mb-3 font-display text-lg font-semibold uppercase leading-none tracking-wide text-gold">{promo.name}</p>
+                <p className="mb-3 font-display text-lg font-semibold uppercase leading-none tracking-wide text-gold">{promo.name} · até {promo.until}</p>
               )}
               <ul className={`space-y-3 text-sm ${promo ? '' : 'text-ink-soft'}`}>
                 <li className="flex items-center gap-3">
