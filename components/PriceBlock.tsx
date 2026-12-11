@@ -1,4 +1,4 @@
-import { formatPrice, paymentTerms, pixPrice } from '@/lib/products';
+import { formatPrice, hasPixDiscount, paymentTerms, pixPrice } from '@/lib/products';
 
 interface PriceBlockProps {
   price: number;
@@ -6,7 +6,7 @@ interface PriceBlockProps {
   size?: 'card' | 'page';
 }
 
-/** Preço no padrão da referência: de/por, Pix em destaque e parcelamento no cartão. */
+/** Preço no padrão da referência: de/por, Pix em destaque (quando há desconto) e parcelamento no cartão. */
 export default function PriceBlock({ price, oldPrice, size = 'card' }: PriceBlockProps) {
   const pix = pixPrice(price);
   const installments = paymentTerms.maxInstallments;
@@ -39,12 +39,12 @@ export default function PriceBlock({ price, oldPrice, size = 'card' }: PriceBloc
         >
           {formatPrice(pix)}
         </data>
-        <span className={`font-semibold uppercase text-ink ${isPage ? 'text-sm' : 'text-[11px]'}`}>no Pix</span>
+        {hasPixDiscount && <span className={`font-semibold uppercase text-ink ${isPage ? 'text-sm' : 'text-[11px]'}`}>no Pix</span>}
       </p>
       {isPage ? (
         <p className="mt-1 text-sm text-ink-soft">
-          <data value={price} className="font-semibold text-ink">{formatPrice(price)}</data>
-          {' '}em até{' '}
+          {hasPixDiscount && <><data value={price} className="font-semibold text-ink">{formatPrice(price)}</data>{' '}</>}
+          em até{' '}
           <span className="font-semibold text-ink">
             {installments}x de {formatPrice(price / installments)}
           </span>
@@ -55,9 +55,9 @@ export default function PriceBlock({ price, oldPrice, size = 'card' }: PriceBloc
       ) : (
         // No card, só a parcela; o preço cheio do cartão fica na página do produto
         <p className="mt-1 text-xs leading-snug text-ink-soft">
-          ou <span className="whitespace-nowrap font-semibold text-ink">{installments}x de {formatPrice(price / installments)}</span>{' '}
+          {hasPixDiscount ? 'ou' : 'em até'} <span className="whitespace-nowrap font-semibold text-ink">{installments}x de {formatPrice(price / installments)}</span>{' '}
           <span className="whitespace-nowrap">sem juros</span>
-          <data value={price} className="sr-only"> ({formatPrice(price)} no cartão)</data>
+          {hasPixDiscount && <data value={price} className="sr-only"> ({formatPrice(price)} no cartão)</data>}
         </p>
       )}
     </div>

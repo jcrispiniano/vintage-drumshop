@@ -713,16 +713,54 @@ export function formatPrice(price: number): string {
   });
 }
 
-// Condições comerciais exibidas na loja (benefícios, cards, carrinho e orçamentos).
-// Condição normal da loja: 5% no Pix ou até 6x sem juros. Em campanha, troque os números abaixo
-// e preencha `campaign` (na Black November foram 10% / 10x).
+// Condições comerciais exibidas na loja (benefícios, cards, carrinho, orçamentos e descrições do Google).
+// Hoje: sem desconto no Pix e até 10x sem juros no cartão (Natal). Com `pixDiscount` em 0 o site esconde
+// tudo que fala de preço no Pix; para voltar a ter desconto, ponha o percentual (ex.: 0.05 = 5%).
+// Fora de campanha a condição costumava ser 5% no Pix ou até 6x sem juros.
 export const paymentTerms = {
-  pixDiscount: 0.05,
-  maxInstallments: 6,
+  pixDiscount: 0,
+  maxInstallments: 10,
 };
 
-/** Campanha ativa: aparece na barra do topo, no banner da home e na faixa de benefícios. */
-export const campaign: { name: string; until: string } | null = null;
+export type Campaign = {
+  name: string;
+  /** Último dia, como aparece no site ("24/12") */
+  until: string;
+  /** Classe do tema no <body>: cores e enfeites em app/globals.css */
+  theme: 'black-november' | 'natal';
+  /** Arte de capa da home (em public/fotos). Sem arte, a home mantém o carrossel com as cores da campanha */
+  banner?: { src: string; alt: string };
+};
+
+/**
+ * Campanha ativa: barra do topo, capa da home, faixa de benefícios e quadro do produto.
+ * null = sem campanha (revise também `paymentTerms`).
+ */
+export const campaign: Campaign | null = {
+  name: 'Natal Vintage',
+  until: '24/12',
+  theme: 'natal',
+  banner: {
+    src: '/fotos/natal-banner-pearl.jpg',
+    alt: 'Natal na Vintage Drum Shop: promoção de até 10x sem juros. Bateria Pearl azul no palco, com árvore de Natal e presentes. Renove seu setup!',
+  },
+};
+
+/**
+ * Logo do cabeçalho: no Natal, a versão com gorro de Papai Noel no prato de ataque.
+ * O gorro deixa a imagem mais alta, então ela ganha um pouco de altura para a logo não encolher.
+ */
+export const headerLogo = campaign?.theme === 'natal'
+  ? { src: '/logo-vintage-header-natal.png', width: 88, height: 75, className: 'h-[53px] w-auto md:h-[75px]' }
+  : { src: '/logo-vintage-header.png', width: 89, height: 68, className: 'h-12 w-auto md:h-[68px]' };
+
+/** Existe desconto no Pix? Sem ele, preço no Pix = preço normal e o site não fala em "no Pix". */
+export const hasPixDiscount = paymentTerms.pixDiscount > 0;
+
+/** Condição em uma frase, para as descrições do Google: "Até 10x sem juros no cartão" (ou "… ou 5% no Pix"). */
+export const paymentTermsText = hasPixDiscount
+  ? `Até ${paymentTerms.maxInstallments}x sem juros ou ${Math.round(paymentTerms.pixDiscount * 100)}% no Pix`
+  : `Até ${paymentTerms.maxInstallments}x sem juros no cartão`;
 
 /** Rótulo único da condição do Pix, usado em toda a loja (o desconto vale só no Pix). */
 export const pixOffLabel = `${Math.round(paymentTerms.pixDiscount * 100)}% OFF`;

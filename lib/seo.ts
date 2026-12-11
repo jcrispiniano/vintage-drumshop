@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { absoluteUrl, type Product } from '@/lib/products'
+import { absoluteUrl, hasPixDiscount, paymentTerms, paymentTermsText, type Product } from '@/lib/products'
 import { getAllProducts } from '@/lib/db'
 
 /**
@@ -23,7 +23,7 @@ export const SECTIONS: Record<string, Section> = {
   pratos: {
     path: '/pratos', name: 'Pratos', match: cat('pratos'),
     title: 'Pratos Istanbul Agop: chimbal (hi-hat), crash, ride e sets | Vintage Drum Shop',
-    description: 'Pratos (cymbals) Istanbul Agop feitos à mão na Turquia: chimbal / hi-hat, crash, ride, splash, china e sets de pratos Xist, Traditional e 30th Anniversary. 5% no Pix ou 6x sem juros.',
+    description: `Pratos (cymbals) Istanbul Agop feitos à mão na Turquia: chimbal / hi-hat, crash, ride, splash, china e sets de pratos Xist, Traditional e 30th Anniversary. ${paymentTermsText}.`,
   },
   baquetas: {
     path: '/baquetas', name: 'Baquetas', match: cat('baquetas'),
@@ -32,13 +32,13 @@ export const SECTIONS: Record<string, Section> = {
   },
   caixas: {
     path: '/caixas', name: 'Caixas', match: cat('caixas'),
-    title: 'Caixas de bateria (snare) Pinguim | Vintage Drum Shop',
-    description: 'Caixas de bateria (snare drums) Pinguim em alumínio, latão e cobre martelado, de 13" a 14". 5% no Pix ou 6x sem juros, envio para todo o Brasil.',
+    title: 'Caixas de bateria (snare) Pearl, HardBeat e Pinguim | Vintage Drum Shop',
+    description: `Caixas de bateria (snare drums) Pearl, HardBeat e Pinguim, de 10" a 14": madeira, aço, alumínio e cobre martelado. ${paymentTermsText}, envio para todo o Brasil.`,
   },
   baterias: {
     path: '/baterias', name: 'Baterias', match: cat('baterias'),
-    title: 'Baterias acústicas DW e Pinguim (drum kits) | Vintage Drum Shop',
-    description: 'Baterias acústicas completas (drum kits) DW e Pinguim: bumbo, tons, surdo e caixa. Compre com 5% no Pix ou 6x sem juros.',
+    title: 'Baterias acústicas Pearl, DW e Pinguim (drum kits) | Vintage Drum Shop',
+    description: `Baterias acústicas completas (drum kits) Pearl, DW e Pinguim: bumbo, tons, surdo e caixa. ${paymentTermsText}.`,
   },
   acessorios: {
     path: '/acessorios', name: 'Acessórios', match: cat('acessorios'),
@@ -84,7 +84,7 @@ export const SECTIONS: Record<string, Section> = {
   'politica-de-privacidade': { path: '/politica-de-privacidade', name: 'Política de privacidade', title: 'Política de privacidade | Vintage Drum Shop', description: 'Como a Vintage Drum Shop trata os seus dados.' },
   'termos-de-uso': { path: '/termos-de-uso', name: 'Termos de uso', title: 'Termos de uso | Vintage Drum Shop', description: 'Termos de uso do site da Vintage Drum Shop.' },
   'trocas-e-devolucoes': { path: '/trocas-e-devolucoes', name: 'Trocas e devoluções', title: 'Trocas e devoluções | Vintage Drum Shop', description: 'Prazos e condições para trocas e devoluções na Vintage Drum Shop.' },
-  carrinho: { path: '/carrinho', name: 'Carrinho', noindex: true, title: 'Seu carrinho | Vintage Drum Shop', description: 'Revise seu pedido e finalize pelo WhatsApp com desconto no Pix.' },
+  carrinho: { path: '/carrinho', name: 'Carrinho', noindex: true, title: 'Seu carrinho | Vintage Drum Shop', description: `Revise seu pedido e finalize pelo WhatsApp${hasPixDiscount ? ' com desconto no Pix' : `, em até ${paymentTerms.maxInstallments}x sem juros no cartão`}.` },
   favoritos: { path: '/favoritos', name: 'Favoritos', noindex: true, title: 'Favoritos | Vintage Drum Shop', description: 'Produtos que você guardou para comparar.' },
   busca: { path: '/busca', name: 'Busca', noindex: true, title: 'Busca | Vintage Drum Shop', description: 'Resultados da busca na Vintage Drum Shop.' },
 }

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { BadgePercent, CreditCard, Headphones, Heart, MessageCircle, Play, PlayCircle, Share2, ShoppingCart, Truck, X, ZoomIn } from 'lucide-react';
-import { Product, campaign, contactInfo, discountPercent, formatPrice, hasDetails, isCustomOrder, isPriceOnRequest, paymentTerms, pixOffLabel, pixPrice, productImage, productPath, productUrl } from '@/lib/products';
+import { Product, campaign, contactInfo, discountPercent, formatPrice, hasDetails, hasPixDiscount, isCustomOrder, isPriceOnRequest, paymentTerms, pixOffLabel, pixPrice, productImage, productPath, productUrl } from '@/lib/products';
 import { cymbalSeries, cymbalType, productSpecs, soundSearchUrl } from '@/lib/cymbals';
 import { parseYouTubeList } from '@/lib/youtube';
 import YouTubeLite from '@/components/YouTubeLite';
@@ -370,17 +370,20 @@ export default function ProdutoClient({ product }: { product: Product }) {
               </>
             )}
 
-            {/* Na campanha as condições ganham o painel preto da Black November (sem repetir a lista) */}
-            <div className={promo ? 'mt-6 rounded-xl bg-ink px-5 py-4 text-on-dark-soft' : 'mt-6'}>
+            {/* Na campanha as condições ganham o painel da campanha (cor do tema) */}
+            <div className={promo ? 'mt-6 rounded-xl bg-campaign px-5 py-4 text-on-dark-soft' : 'mt-6'}>
               {promo && (
-                <p className="mb-3 font-display text-lg font-semibold uppercase leading-none tracking-wide text-gold">{promo.name}</p>
+                <p className="mb-3 font-display text-lg font-semibold uppercase leading-none tracking-wide text-gold">{promo.name} · até {promo.until}</p>
               )}
-              <ul className={`space-y-3 text-sm ${promo ? '' : 'text-ink-soft'}`}>
-                <li className="flex items-center gap-3">
-                  <BadgePercent size={18} className={promo ? 'text-gold' : 'text-primary'} aria-hidden />
-                  <span><strong className={promo ? 'text-white' : 'text-ink'}>{pixOffLabel}</strong> pagando no Pix</span>
-                </li>
-                <li className="flex items-center gap-3">
+              <ul className={`grid gap-3 text-sm ${promo ? '' : 'text-ink-soft'}`}>
+                {hasPixDiscount && (
+                  <li className="flex items-center gap-3">
+                    <BadgePercent size={18} className={promo ? 'text-gold' : 'text-primary'} aria-hidden />
+                    <span><strong className={promo ? 'text-white' : 'text-ink'}>{pixOffLabel}</strong> pagando no Pix</span>
+                  </li>
+                )}
+                {/* Na campanha o parcelamento é a condição especial e vem primeiro */}
+                <li className={`flex items-center gap-3 ${promo ? 'order-first' : ''}`}>
                   <CreditCard size={18} className={promo ? 'text-gold' : 'text-primary'} aria-hidden />
                   <span>Até <strong className={promo ? 'text-white' : 'text-ink'}>{paymentTerms.maxInstallments}x sem juros</strong> no cartão de crédito</span>
                 </li>
@@ -495,7 +498,7 @@ export default function ProdutoClient({ product }: { product: Product }) {
         <div className="fixed inset-x-0 bottom-0 z-[60] flex items-center gap-3 border-t border-line bg-white px-4 py-3 md:hidden">
           <p className="min-w-0 flex-1 leading-tight tabular-nums">
             <span className="block text-lg font-bold text-accent">{formatPrice(pixPrice(product.price))}</span>
-            <span className="text-xs text-ink-soft">no Pix · ou {paymentTerms.maxInstallments}x sem juros</span>
+            <span className="text-xs text-ink-soft">{hasPixDiscount ? 'no Pix · ou' : 'em até'} {paymentTerms.maxInstallments}x sem juros</span>
           </p>
           <button
             type="button"

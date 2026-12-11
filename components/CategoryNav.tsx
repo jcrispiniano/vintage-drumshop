@@ -83,6 +83,8 @@ export default function CategoryNav({ currentCategory }: CategoryNavProps) {
       aria-label="Categorias de produtos"
       className="sticky top-16 z-[64] border-b border-line bg-white md:top-20"
     >
+      {/* Enfeite da campanha de Natal (só aparece com o tema .natal) */}
+      <span className="festao" aria-hidden />
       {/* No celular a faixa rola para o lado; o degradê na borda mostra que tem mais */}
       <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white to-transparent md:hidden" aria-hidden />
       <ul className="container mx-auto flex items-center gap-1 overflow-x-auto px-2 pr-8 scrollbar-hide md:justify-center md:overflow-visible md:pr-2">

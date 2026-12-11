@@ -4,7 +4,7 @@ import SmartImage from '@/components/SmartImage';
 import { ShoppingCart, Heart, Search, Menu, Instagram } from 'lucide-react';
 import Link from 'next/link';
 import { useCallback, useState } from 'react';
-import { Product, campaign, formatPrice, contactInfo, productImage, productPath, pixPrice, soldOutLast } from '@/lib/products';
+import { Product, campaign, formatPrice, contactInfo, hasPixDiscount, headerLogo, productImage, productPath, pixPrice, soldOutLast } from '@/lib/products';
 import { useProductsStore } from '@/lib/productsStore';
 import { searchScore } from '@/lib/productText';
 import { useRouter } from 'next/navigation';
@@ -117,7 +117,7 @@ function SearchBox({ variant }: { variant: 'desktop' | 'mobile' }) {
               <div className="min-w-0 flex-1">
                 <h4 className="truncate text-sm font-semibold">{product.name}</h4>
                 <p className="text-sm font-bold text-accent tabular-nums">
-                  {formatPrice(pixPrice(product.price))} <span className="text-xs font-semibold text-ink-soft">no Pix</span>
+                  {formatPrice(pixPrice(product.price))}{hasPixDiscount && <> <span className="text-xs font-semibold text-ink-soft">no Pix</span></>}
                 </p>
               </div>
             </Link>
@@ -167,12 +167,12 @@ export default function Header() {
 
           <Link href="/" className="flex-shrink-0" aria-label="Vintage Drum Shop — página inicial">
             <SmartImage
-              src="/logo-vintage-header.png"
+              src={headerLogo.src}
               alt="Vintage Drum Shop"
-              width={89}
-              height={68}
+              width={headerLogo.width}
+              height={headerLogo.height}
               loading="eager"
-              className="h-12 w-auto md:h-[68px]"
+              className={headerLogo.className}
             />
           </Link>
 
@@ -217,7 +217,7 @@ export default function Header() {
       </header>
 
       {/* Busca de largura total no mobile (padrão da referência) */}
-      <div className={`${campaign ? 'bg-ink' : 'bg-primary'} px-4 md:hidden`}>
+      <div className={`${campaign ? 'bg-campaign' : 'bg-primary'} px-4 md:hidden`}>
         <SearchBox variant="mobile" />
       </div>
     </>

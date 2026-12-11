@@ -1,4 +1,4 @@
-import { absoluteUrl, categories, formatPrice, isPriceOnRequest, pixPrice, productPath, productUrl } from '@/lib/products';
+import { absoluteUrl, categories, formatPrice, hasPixDiscount, isPriceOnRequest, paymentTerms, pixPrice, productPath, productUrl } from '@/lib/products';
 import { getProductById } from '@/lib/db';
 import { brandLabel, isGenericBrand } from '@/lib/brands';
 import { notFound, permanentRedirect } from 'next/navigation';
@@ -35,7 +35,9 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     ? 'Preço sob consulta pelo WhatsApp'
     : product.soldOut
     ? 'Sob encomenda'
-    : `${formatPrice(pixPrice(product.price))} no Pix ou ${formatPrice(product.price)} no cartão`;
+    : hasPixDiscount
+    ? `${formatPrice(pixPrice(product.price))} no Pix ou ${formatPrice(product.price)} no cartão`
+    : `${formatPrice(product.price)} em até ${paymentTerms.maxInstallments}x sem juros`;
   const description = [
     aliases.length ? `${product.name}, também chamado de ${aliases.join(', ')}.` : `${product.name}.`,
     price + '.',

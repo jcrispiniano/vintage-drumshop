@@ -1,7 +1,7 @@
 'use client';
 
 import SmartImage from '@/components/SmartImage';
-import { campaign, categories, contactInfo, paymentTerms, pixOffLabel } from '@/lib/products';
+import { type Campaign, campaign, categories, contactInfo, hasPixDiscount, paymentTerms, pixOffLabel } from '@/lib/products';
 import { useProductsStore } from '@/lib/productsStore';
 import { TIMBRES } from '@/lib/productText';
 import Link from 'next/link';
@@ -10,7 +10,7 @@ import CategoryNav from '@/components/CategoryNav';
 import Header from '@/components/Header';
 import ProductCard from '@/components/ProductCard';
 import PaymentPerks from '@/components/PaymentPerks';
-import { ArrowRight, ChevronLeft, ChevronRight, MessageCircle, Pause, Play } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, Gift, MessageCircle, Pause, Play } from 'lucide-react';
 
 // Fotos do ensaio da Vintage (public/fotos)
 const heroSlides = [
@@ -36,40 +36,44 @@ const CATEGORY_PHOTOS: Record<string, { image: string; position?: string }> = {
 const CATEGORY_ORDER = ['pratos', 'baquetas', 'caixas', 'peles', 'baterias', 'acessorios'];
 
 /**
- * Arte da campanha (Black November) como capa da home, de ponta a ponta; some quando `campaign` for null.
+ * Arte da campanha (Black November, Natal) como capa da home, de ponta a ponta; só aparece quando
+ * `campaign.banner` estiver preenchido. Sem arte, a home fica com o carrossel nas cores da campanha.
  * Desktop: arte + faixa da capa cabem na primeira dobra; corta no máximo a base da arte (o logo fica sempre inteiro).
  * Celular: quadro 4:3 alinhado à direita, onde está o título da arte.
  */
-function CampaignBanner({ hasOffers }: { hasOffers: boolean }) {
+function CampaignBanner({ campaign, hasOffers }: { campaign: Campaign & { banner: NonNullable<Campaign['banner']> }; hasOffers: boolean }) {
   // "Ver ofertas" leva às ofertas de verdade; sem nenhuma, leva às categorias
   const offersHref = hasOffers ? '#ofertas' : '#categorias';
   return (
-    <section aria-label={campaign?.name} className="border-b-[3px] border-gold bg-campaign">
-      <a
-        href={offersHref}
-        className="relative block aspect-[4/3] w-full overflow-hidden md:aspect-auto md:h-[max(min(calc(100svh-17.5rem),55.8vw),42vw)]"
-      >
-        <SmartImage
-          src="/fotos/black-november-banner-pearl.jpg"
-          alt={`${campaign?.name} Vintage Drum Shop: condições especiais até ${campaign?.until}. ${pixOffLabel} no Pix ou até ${paymentTerms.maxInstallments}x sem juros. Renove seu setup!`}
-          fill
-          preload
-          fetchPriority="high"
-          sizes="100vw"
-          className="object-cover object-[100%_50%] md:object-top"
-        />
-        {/* A base da arte se funde na faixa de condições logo abaixo */}
-        <span className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-campaign to-transparent md:h-24" aria-hidden />
+    <section aria-label={campaign.name} className="border-b-[3px] border-gold bg-campaign">
+      {/* Celular: quadro 4:3 alinhado à direita, onde estão o título e a promoção da arte.
+          Desktop: a arte inteira (16:9) cabendo na primeira dobra, centralizada sobre o fundo escuro das bordas dela */}
+      <a href={offersHref} className="block bg-[#0E0806]">
+        <span className="relative mx-auto block aspect-[4/3] w-full overflow-hidden md:aspect-video md:h-[min(56.25vw,calc(100svh-10.5rem))] md:w-auto md:max-w-full">
+          <SmartImage
+            src={campaign.banner.src}
+            alt={campaign.banner.alt}
+            fill
+            preload
+            fetchPriority="high"
+            sizes="100vw"
+            className="object-cover object-[100%_50%] md:object-center"
+          />
+          {/* As laterais da arte se fundem no fundo quando a tela é mais larga que ela */}
+          <span className="pointer-events-none absolute inset-y-0 left-0 hidden w-16 bg-gradient-to-r from-[#0E0806] to-transparent md:block" aria-hidden />
+          <span className="pointer-events-none absolute inset-y-0 right-0 hidden w-16 bg-gradient-to-l from-[#0E0806] to-transparent md:block" aria-hidden />
+        </span>
       </a>
       {/* Faixa da capa: a frase da loja, as condições e as ações. Durante a campanha ela substitui o banner principal */}
+      <div className="neve border-t-[3px] border-gold">
       <div className="container mx-auto flex flex-col gap-5 px-4 py-6 md:flex-row md:items-center md:justify-between md:py-7">
         <div className="grid gap-2 text-center md:text-left">
           <h1 className="font-display text-[1.75rem] font-semibold uppercase leading-[1.1] text-white md:text-4xl">
             Vintage, <span className="text-gold">porque clássico</span> é eterno
           </h1>
           <p className="text-sm text-on-dark-soft md:text-base">
-            <strong className="font-semibold text-gold">{pixOffLabel} no Pix</strong> ou até{' '}
-            <strong className="font-semibold text-white">{paymentTerms.maxInstallments}x sem juros</strong> no cartão, até {campaign?.until}.
+            Até <strong className="font-semibold text-gold">{paymentTerms.maxInstallments}x sem juros</strong> no cartão
+            {hasPixDiscount && <> ou <strong className="font-semibold text-white">{pixOffLabel} no Pix</strong></>}, até {campaign.until}.
           </p>
         </div>
         <div className="flex flex-wrap justify-center gap-3 md:flex-nowrap md:justify-end">
@@ -88,6 +92,7 @@ function CampaignBanner({ hasOffers }: { hasOffers: boolean }) {
             <MessageCircle size={18} aria-hidden /> Fale com a loja
           </a>
         </div>
+      </div>
       </div>
     </section>
   );
@@ -143,8 +148,17 @@ function Hero() {
 
         {/* No celular o texto fica abaixo da foto: as condições aparecem já sobre a imagem */}
         <p className="absolute right-4 top-4 rounded-lg bg-gold px-3 py-2 text-right leading-none text-ink shadow-lg md:hidden" aria-hidden>
-          <strong className="block font-display text-2xl font-semibold uppercase">{pixOffLabel} <span className="text-sm">no Pix</span></strong>
-          <span className="mt-1 block text-sm font-bold">ou {paymentTerms.maxInstallments}x sem juros</span>
+          {hasPixDiscount ? (
+            <>
+              <strong className="block font-display text-2xl font-semibold uppercase">{pixOffLabel} <span className="text-sm">no Pix</span></strong>
+              <span className="mt-1 block text-sm font-bold">ou {paymentTerms.maxInstallments}x sem juros</span>
+            </>
+          ) : (
+            <>
+              <strong className="block font-display text-2xl font-semibold uppercase">{paymentTerms.maxInstallments}x sem juros</strong>
+              <span className="mt-1 block text-sm font-bold">no cartão</span>
+            </>
+          )}
         </p>
 
         <div className="absolute bottom-4 left-4 flex items-center gap-1 rounded-full bg-ink/75 p-1 backdrop-blur-sm">
@@ -179,7 +193,12 @@ function Hero() {
         </div>
       </div>
 
-      <div className="flex flex-col justify-center border-b-[3px] border-brass px-5 py-10 text-white md:order-1 md:border-b-0 md:border-r-[3px] md:px-10 xl:px-14">
+      <div className={`flex flex-col justify-center border-b-[3px] border-brass px-5 py-10 text-white md:order-1 md:border-b-0 md:border-r-[3px] md:px-10 xl:px-14 ${campaign ? 'neve' : ''}`}>
+        {campaign && (
+          <p className="mb-4 inline-flex items-center gap-2 self-start rounded-full bg-campaign px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-gold ring-1 ring-gold/60 md:text-sm">
+            {campaign.theme === 'natal' && <Gift size={15} aria-hidden />} {campaign.name} · até {campaign.until}
+          </p>
+        )}
         <h1 className="text-[2.5rem] font-semibold uppercase leading-[1.12] lg:text-5xl 2xl:text-6xl">
           <span className="block">Vintage,</span>
           <span className="block text-gold">porque clássico</span>
@@ -190,10 +209,12 @@ function Hero() {
         </p>
         {/* Condições em destaque logo na primeira dobra */}
         <ul className="mt-6 hidden flex-wrap gap-2 md:flex" aria-label="Condições de pagamento">
-          <li className="flex items-baseline gap-1.5 rounded-md bg-gold px-3.5 py-2 text-ink">
-            <strong className="font-display text-2xl font-semibold uppercase leading-none">{pixOffLabel}</strong>
-            <span className="text-sm font-semibold">no Pix</span>
-          </li>
+          {hasPixDiscount && (
+            <li className="flex items-baseline gap-1.5 rounded-md bg-gold px-3.5 py-2 text-ink">
+              <strong className="font-display text-2xl font-semibold uppercase leading-none">{pixOffLabel}</strong>
+              <span className="text-sm font-semibold">no Pix</span>
+            </li>
+          )}
           <li className="flex items-baseline gap-1.5 rounded-md px-3.5 py-2 ring-1 ring-gold">
             <strong className="font-display text-2xl font-semibold uppercase leading-none text-gold">{paymentTerms.maxInstallments}x sem juros</strong>
             <span className="text-sm font-semibold text-on-dark">no cartão</span>
@@ -285,7 +306,7 @@ export default function Home() {
 
       <main id="main-content">
         {/* Na campanha a capa faz o papel do banner principal e já traz as condições */}
-        {campaign ? <CampaignBanner hasOffers={offers.length > 0} /> : (
+        {campaign?.banner ? <CampaignBanner campaign={{ ...campaign, banner: campaign.banner }} hasOffers={offers.length > 0} /> : (
           <>
             <Hero />
             <PaymentPerks />
