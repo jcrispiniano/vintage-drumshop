@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { absoluteUrl, paymentTermsText, type Product } from '@/lib/products'
+import { absoluteUrl, hasPixDiscount, paymentTerms, paymentTermsText, type Product } from '@/lib/products'
 import { getAllProducts } from '@/lib/db'
 
 /**
@@ -84,7 +84,7 @@ export const SECTIONS: Record<string, Section> = {
   'politica-de-privacidade': { path: '/politica-de-privacidade', name: 'Política de privacidade', title: 'Política de privacidade | Vintage Drum Shop', description: 'Como a Vintage Drum Shop trata os seus dados.' },
   'termos-de-uso': { path: '/termos-de-uso', name: 'Termos de uso', title: 'Termos de uso | Vintage Drum Shop', description: 'Termos de uso do site da Vintage Drum Shop.' },
   'trocas-e-devolucoes': { path: '/trocas-e-devolucoes', name: 'Trocas e devoluções', title: 'Trocas e devoluções | Vintage Drum Shop', description: 'Prazos e condições para trocas e devoluções na Vintage Drum Shop.' },
-  carrinho: { path: '/carrinho', name: 'Carrinho', noindex: true, title: 'Seu carrinho | Vintage Drum Shop', description: 'Revise seu pedido e finalize pelo WhatsApp com desconto no Pix.' },
+  carrinho: { path: '/carrinho', name: 'Carrinho', noindex: true, title: 'Seu carrinho | Vintage Drum Shop', description: `Revise seu pedido e finalize pelo WhatsApp${hasPixDiscount ? ' com desconto no Pix' : `, em até ${paymentTerms.maxInstallments}x sem juros no cartão`}.` },
   favoritos: { path: '/favoritos', name: 'Favoritos', noindex: true, title: 'Favoritos | Vintage Drum Shop', description: 'Produtos que você guardou para comparar.' },
   busca: { path: '/busca', name: 'Busca', noindex: true, title: 'Busca | Vintage Drum Shop', description: 'Resultados da busca na Vintage Drum Shop.' },
 }

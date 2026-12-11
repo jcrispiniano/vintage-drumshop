@@ -2,7 +2,7 @@
 
 import { ReactNode, useEffect, useState } from 'react';
 import { Gift } from 'lucide-react';
-import { campaign, paymentTerms, pixOffLabel } from '@/lib/products';
+import { campaign, hasPixDiscount, paymentTerms, pixOffLabel } from '@/lib/products';
 
 const INTERVAL_MS = 3500;
 
@@ -10,23 +10,23 @@ const messages: { key: string; text: string; node: ReactNode }[] = [
   ...(campaign
     ? [{
         key: 'campanha',
-        text: `${campaign.name}: até ${paymentTerms.maxInstallments}x sem juros no cartão ou ${pixOffLabel} no Pix, até ${campaign.until}`,
+        text: `${campaign.name}: até ${paymentTerms.maxInstallments}x sem juros no cartão${hasPixDiscount ? ` ou ${pixOffLabel} no Pix` : ''}, até ${campaign.until}`,
         node: (
           <>
             {campaign.theme === 'natal' && <Gift size={15} className="-mt-0.5 mr-1.5 inline text-gold" aria-hidden />}
             <strong className="font-bold uppercase tracking-widest text-gold">{campaign.name}</strong>
             <span className="sm:hidden"> · até <strong className="font-bold">{paymentTerms.maxInstallments}x sem juros</strong></span>
-            <span className="hidden sm:inline"> · até <strong className="font-bold">{paymentTerms.maxInstallments}x sem juros</strong> no cartão ou {pixOffLabel} no Pix · até {campaign.until}</span>
+            <span className="hidden sm:inline"> · até <strong className="font-bold">{paymentTerms.maxInstallments}x sem juros</strong> no cartão{hasPixDiscount && <> ou {pixOffLabel} no Pix</>} · até {campaign.until}</span>
           </>
         ),
       }]
     : []),
   // Na campanha a primeira mensagem já traz Pix e parcelas; não repete as duas logo depois
-  ...(campaign ? [] : [{
+  ...(campaign ? [] : [...(hasPixDiscount ? [{
     key: 'pix',
     text: `${pixOffLabel} pagando no Pix`,
     node: <><strong className="font-bold">{pixOffLabel}</strong> pagando no Pix</>,
-  }, {
+  }] : []), {
     key: 'parcelas',
     text: `Até ${paymentTerms.maxInstallments}x sem juros no cartão de crédito`,
     node: <><strong className="font-bold">Até {paymentTerms.maxInstallments}x sem juros</strong> no cartão de crédito</>,

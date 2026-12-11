@@ -4,7 +4,7 @@ import SmartImage from '@/components/SmartImage';
 import { ShoppingCart, Heart, Search, Menu, Instagram } from 'lucide-react';
 import Link from 'next/link';
 import { useCallback, useState } from 'react';
-import { Product, campaign, formatPrice, contactInfo, headerLogo, productImage, productPath, pixPrice, soldOutLast } from '@/lib/products';
+import { Product, campaign, formatPrice, contactInfo, hasPixDiscount, headerLogo, productImage, productPath, pixPrice, soldOutLast } from '@/lib/products';
 import { useProductsStore } from '@/lib/productsStore';
 import { searchScore } from '@/lib/productText';
 import { useRouter } from 'next/navigation';
@@ -117,7 +117,7 @@ function SearchBox({ variant }: { variant: 'desktop' | 'mobile' }) {
               <div className="min-w-0 flex-1">
                 <h4 className="truncate text-sm font-semibold">{product.name}</h4>
                 <p className="text-sm font-bold text-accent tabular-nums">
-                  {formatPrice(pixPrice(product.price))} <span className="text-xs font-semibold text-ink-soft">no Pix</span>
+                  {formatPrice(pixPrice(product.price))}{hasPixDiscount && <> <span className="text-xs font-semibold text-ink-soft">no Pix</span></>}
                 </p>
               </div>
             </Link>

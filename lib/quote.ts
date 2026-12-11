@@ -34,8 +34,9 @@ export const quoteCompany = {
 
 export const DEFAULT_PAYMENT = 'A combinar'
 
-export const DEFAULT_NOTES =
-  `O valor final terá um desconto de ${Math.round(paymentTerms.pixDiscount * 100)}% no Pix ou até ${paymentTerms.maxInstallments}x sem juros no cartão; a partir de ${paymentTerms.maxInstallments + 1}x tem o acréscimo da taxa.`
+export const DEFAULT_NOTES = paymentTerms.pixDiscount > 0
+  ? `O valor final terá um desconto de ${Math.round(paymentTerms.pixDiscount * 100)}% no Pix ou até ${paymentTerms.maxInstallments}x sem juros no cartão; a partir de ${paymentTerms.maxInstallments + 1}x tem o acréscimo da taxa.`
+  : `O valor final pode ser parcelado em até ${paymentTerms.maxInstallments}x sem juros no cartão; a partir de ${paymentTerms.maxInstallments + 1}x tem o acréscimo da taxa.`
 
 export function emptyItem(): QuoteItem {
   return { description: '', price: 0, payment: DEFAULT_PAYMENT, qty: 1, gift: false }

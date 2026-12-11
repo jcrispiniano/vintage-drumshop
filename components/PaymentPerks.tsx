@@ -1,13 +1,13 @@
 import { BadgePercent, CreditCard, Truck } from 'lucide-react';
-import { campaign, paymentTerms, pixOffLabel } from '@/lib/products';
+import { campaign, hasPixDiscount, paymentTerms, pixOffLabel } from '@/lib/products';
 
-/** Faixa de benefícios da home: desconto no Pix e parcelamento em destaque, como na referência. */
+/** Faixa de benefícios da home: parcelamento e desconto no Pix (quando há) em destaque, como na referência. */
 export default function PaymentPerks() {
   const pix = { icon: BadgePercent, big: pixOffLabel, small: 'pagando no Pix' };
   const cartao = { icon: CreditCard, big: `${paymentTerms.maxInstallments}x sem juros`, small: 'no cartão de crédito' };
-  // Na campanha o parcelamento é a condição especial e vem primeiro
+  // Na campanha o parcelamento é a condição especial e vem primeiro; sem desconto no Pix, só ele
   const perks = [
-    ...(campaign ? [cartao, pix] : [pix, cartao]),
+    ...(!hasPixDiscount ? [cartao] : campaign ? [cartao, pix] : [pix, cartao]),
     { icon: Truck, big: 'Todo o Brasil', small: 'frete calculado pelo CEP' },
   ];
 
@@ -18,7 +18,7 @@ export default function PaymentPerks() {
           {campaign.name} · condições especiais até {campaign.until}
         </p>
       )}
-      <ul className={`container mx-auto grid grid-cols-3 divide-x px-2 py-5 md:px-4 md:py-7 ${campaign ? 'divide-white/15' : 'divide-line'}`}>
+      <ul className={`container mx-auto grid ${perks.length === 3 ? 'grid-cols-3' : 'grid-cols-2'} divide-x px-2 py-5 md:px-4 md:py-7 ${campaign ? 'divide-white/15' : 'divide-line'}`}>
         {perks.map(({ icon: Icon, big, small }) => (
           <li key={big} className="flex flex-col items-center gap-1 px-2 text-center md:flex-row md:justify-center md:gap-4 md:text-left">
             <Icon className={`h-7 w-7 flex-shrink-0 md:h-10 md:w-10 ${campaign ? 'text-gold' : 'text-primary'}`} strokeWidth={1.75} aria-hidden />

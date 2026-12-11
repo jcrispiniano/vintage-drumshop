@@ -1,7 +1,7 @@
 'use client';
 
 import SmartImage from '@/components/SmartImage';
-import { type Campaign, campaign, categories, contactInfo, paymentTerms, pixOffLabel } from '@/lib/products';
+import { type Campaign, campaign, categories, contactInfo, hasPixDiscount, paymentTerms, pixOffLabel } from '@/lib/products';
 import { useProductsStore } from '@/lib/productsStore';
 import { TIMBRES } from '@/lib/productText';
 import Link from 'next/link';
@@ -72,8 +72,8 @@ function CampaignBanner({ campaign, hasOffers }: { campaign: Campaign & { banner
             Vintage, <span className="text-gold">porque clássico</span> é eterno
           </h1>
           <p className="text-sm text-on-dark-soft md:text-base">
-            Até <strong className="font-semibold text-gold">{paymentTerms.maxInstallments}x sem juros</strong> no cartão ou{' '}
-            <strong className="font-semibold text-white">{pixOffLabel} no Pix</strong>, até {campaign.until}.
+            Até <strong className="font-semibold text-gold">{paymentTerms.maxInstallments}x sem juros</strong> no cartão
+            {hasPixDiscount && <> ou <strong className="font-semibold text-white">{pixOffLabel} no Pix</strong></>}, até {campaign.until}.
           </p>
         </div>
         <div className="flex flex-wrap justify-center gap-3 md:flex-nowrap md:justify-end">
@@ -148,8 +148,17 @@ function Hero() {
 
         {/* No celular o texto fica abaixo da foto: as condições aparecem já sobre a imagem */}
         <p className="absolute right-4 top-4 rounded-lg bg-gold px-3 py-2 text-right leading-none text-ink shadow-lg md:hidden" aria-hidden>
-          <strong className="block font-display text-2xl font-semibold uppercase">{pixOffLabel} <span className="text-sm">no Pix</span></strong>
-          <span className="mt-1 block text-sm font-bold">ou {paymentTerms.maxInstallments}x sem juros</span>
+          {hasPixDiscount ? (
+            <>
+              <strong className="block font-display text-2xl font-semibold uppercase">{pixOffLabel} <span className="text-sm">no Pix</span></strong>
+              <span className="mt-1 block text-sm font-bold">ou {paymentTerms.maxInstallments}x sem juros</span>
+            </>
+          ) : (
+            <>
+              <strong className="block font-display text-2xl font-semibold uppercase">{paymentTerms.maxInstallments}x sem juros</strong>
+              <span className="mt-1 block text-sm font-bold">no cartão</span>
+            </>
+          )}
         </p>
 
         <div className="absolute bottom-4 left-4 flex items-center gap-1 rounded-full bg-ink/75 p-1 backdrop-blur-sm">
@@ -200,10 +209,12 @@ function Hero() {
         </p>
         {/* Condições em destaque logo na primeira dobra */}
         <ul className="mt-6 hidden flex-wrap gap-2 md:flex" aria-label="Condições de pagamento">
-          <li className="flex items-baseline gap-1.5 rounded-md bg-gold px-3.5 py-2 text-ink">
-            <strong className="font-display text-2xl font-semibold uppercase leading-none">{pixOffLabel}</strong>
-            <span className="text-sm font-semibold">no Pix</span>
-          </li>
+          {hasPixDiscount && (
+            <li className="flex items-baseline gap-1.5 rounded-md bg-gold px-3.5 py-2 text-ink">
+              <strong className="font-display text-2xl font-semibold uppercase leading-none">{pixOffLabel}</strong>
+              <span className="text-sm font-semibold">no Pix</span>
+            </li>
+          )}
           <li className="flex items-baseline gap-1.5 rounded-md px-3.5 py-2 ring-1 ring-gold">
             <strong className="font-display text-2xl font-semibold uppercase leading-none text-gold">{paymentTerms.maxInstallments}x sem juros</strong>
             <span className="text-sm font-semibold text-on-dark">no cartão</span>

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useCart } from '@/contexts/CartContext';
 import type { CartItem } from '@/lib/cartStore';
-import { categories, contactInfo, formatPrice, paymentTerms, pixOffLabel, pixPrice, productImage, productPath, productUrl } from '@/lib/products';
+import { categories, contactInfo, formatPrice, hasPixDiscount, paymentTerms, pixOffLabel, pixPrice, productImage, productPath, productUrl } from '@/lib/products';
 import Header from '@/components/Header';
 import CategoryNav from '@/components/CategoryNav';
 import SmartImage from '@/components/SmartImage';
@@ -12,7 +12,7 @@ import SmartImage from '@/components/SmartImage';
 const steps = [
   { title: 'Envie o pedido', text: 'O WhatsApp abre com a lista do pedido pronta.' },
   { title: 'Confirmamos tudo', text: 'Conferimos estoque e o frete para o seu CEP.' },
-  { title: 'Pague só depois', text: `${pixOffLabel} no Pix, ou em até ${paymentTerms.maxInstallments}x sem juros no cartão.` },
+  { title: 'Pague só depois', text: hasPixDiscount ? `${pixOffLabel} no Pix, ou em até ${paymentTerms.maxInstallments}x sem juros no cartão.` : `No Pix ou em até ${paymentTerms.maxInstallments}x sem juros no cartão.` },
 ];
 
 /** Formata enquanto digita: 01310100 → 01310-100 */
@@ -89,12 +89,19 @@ export default function CarrinhoPage() {
 
     cartItems.forEach(item => {
       message += `*${item.quantity}x* ${item.name}${item.variant ? ` (${item.variant})` : ''}\n`;
-      message += `${formatPrice(pixPrice(item.price))} no Pix (${formatPrice(item.price)} no cartão) cada\n`;
+      message += hasPixDiscount
+        ? `${formatPrice(pixPrice(item.price))} no Pix (${formatPrice(item.price)} no cartão) cada\n`
+        : `${formatPrice(item.price)} cada\n`;
       message += `${productUrl(item)}\n\n`;
     });
 
-    message += `*Total no Pix:* ${formatPrice(totalPix)}\n`;
-    message += `*Ou no cartão:* ${formatPrice(total)} em até ${installments}x de ${formatPrice(total / installments)} sem juros\n`;
+    if (hasPixDiscount) {
+      message += `*Total no Pix:* ${formatPrice(totalPix)}\n`;
+      message += `*Ou no cartão:* ${formatPrice(total)} em até ${installments}x de ${formatPrice(total / installments)} sem juros\n`;
+    } else {
+      message += `*Total:* ${formatPrice(total)}\n`;
+      message += `*No cartão:* em até ${installments}x de ${formatPrice(total / installments)} sem juros\n`;
+    }
     message += cepComplete ? `*CEP para o frete:* ${cep}\n\n` : '*Frete:* a calcular\n\n';
     message += cepComplete ? 'Gostaria de finalizar este pedido!' : 'Gostaria de finalizar este pedido! Meu CEP é: ';
 
@@ -206,9 +213,9 @@ export default function CarrinhoPage() {
                     {item.variant && <p className="-mt-1 mb-2 text-xs text-ink-soft">{item.variant}</p>}
                     <p className="flex flex-wrap items-baseline gap-x-1 tabular-nums">
                       <span className="text-lg font-bold text-accent sm:text-xl">{formatPrice(pixPrice(item.price))}</span>
-                      <span className="text-xs font-semibold uppercase text-ink">no Pix</span>
+                      {hasPixDiscount && <span className="text-xs font-semibold uppercase text-ink">no Pix</span>}
                     </p>
-                    <p className="text-xs text-ink-soft tabular-nums">{formatPrice(item.price)} no cartão</p>
+                    {hasPixDiscount && <p className="text-xs text-ink-soft tabular-nums">{formatPrice(item.price)} no cartão</p>}
                   </div>
 
                   <div className="flex flex-shrink-0 flex-col items-end justify-between gap-2">
@@ -264,11 +271,11 @@ export default function CarrinhoPage() {
 
                 <div className="mt-5 border-t border-line pt-4 tabular-nums">
                   <p className="flex items-baseline justify-between gap-2">
-                    <span className="text-sm font-semibold uppercase text-ink">Total no Pix</span>
+                    <span className="text-sm font-semibold uppercase text-ink">{hasPixDiscount ? 'Total no Pix' : 'Total'}</span>
                     <span className="text-3xl font-bold text-accent">{formatPrice(totalPix)}</span>
                   </p>
                   <p className="mt-1 text-right text-xs text-ink-soft">
-                    ou {formatPrice(total)} em até {installments}x de {formatPrice(total / installments)} sem juros
+                    {hasPixDiscount ? <>ou {formatPrice(total)} em</> : 'Em'} até {installments}x de {formatPrice(total / installments)} sem juros
                   </p>
                 </div>
 
@@ -337,7 +344,7 @@ export default function CarrinhoPage() {
         <div className="fixed inset-x-0 bottom-0 z-[60] flex items-center gap-3 border-t border-line bg-white px-4 py-3 lg:hidden">
           <p className="min-w-0 flex-1 leading-tight tabular-nums">
             <span className="block text-lg font-bold text-accent">{formatPrice(totalPix)}</span>
-            <span className="text-xs text-ink-soft">total no Pix · nada é cobrado agora</span>
+            <span className="text-xs text-ink-soft">{hasPixDiscount ? 'total no Pix' : 'total'} · nada é cobrado agora</span>
           </p>
           <button
             type="button"

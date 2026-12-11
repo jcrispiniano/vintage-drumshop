@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Instagram, Mail, MessageCircle, Phone, Star } from 'lucide-react';
 import SmartImage from '@/components/SmartImage';
-import { campaign, categories, contactInfo, paymentTerms, pixOffLabel } from '@/lib/products';
+import { campaign, categories, contactInfo, hasPixDiscount, paymentTerms, pixOffLabel } from '@/lib/products';
 import { useProductsStore } from '@/lib/productsStore';
 
 export default function Footer() {
@@ -19,8 +19,8 @@ export default function Footer() {
     <footer className="mt-auto bg-ink text-on-dark-soft">
       {/* Na campanha as condições já estão no topo de toda página; o rodapé não repete */}
       {!campaign && <div className="border-b border-white/10">
-        <ul className="container mx-auto grid grid-cols-1 gap-3 px-4 py-5 text-sm sm:grid-cols-3">
-          <li><strong className="text-white">{pixOffLabel}</strong> pagando no Pix</li>
+        <ul className={`container mx-auto grid grid-cols-1 gap-3 px-4 py-5 text-sm ${hasPixDiscount ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
+          {hasPixDiscount && <li><strong className="text-white">{pixOffLabel}</strong> pagando no Pix</li>}
           <li><strong className="text-white">Até {paymentTerms.maxInstallments}x sem juros</strong> no cartão</li>
           <li><strong className="text-white">Enviamos para todo o Brasil</strong> · frete pelo CEP</li>
         </ul>
