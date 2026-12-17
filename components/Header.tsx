@@ -83,7 +83,9 @@ function SearchBox({ variant }: { variant: 'desktop' | 'mobile' }) {
       <input
         ref={inputRef}
         id={`busca-${variant}`}
+        name="q"
         type="search"
+        enterKeyHint="search"
         autoComplete="off"
         placeholder="Olá, o que você procura?"
         value={searchTerm}
@@ -107,11 +109,16 @@ function SearchBox({ variant }: { variant: 'desktop' | 'mobile' }) {
         }}
         className={`absolute right-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center ${isMobile ? 'text-cream' : 'text-ink-soft hover:text-accent'}`}
       >
-        <Search size={isMobile ? 22 : 18} />
+        <Search size={isMobile ? 22 : 18} aria-hidden />
       </button>
 
+      {/* Leitor de tela: avisa quantos resultados apareceram enquanto a pessoa digita */}
+      <p className="sr-only" aria-live="polite">
+        {showSearchResults ? (searchResults.length ? `${searchResults.length} ${searchResults.length === 1 ? 'resultado' : 'resultados'}` : 'Nenhum resultado') : ''}
+      </p>
+
       {showSearchResults && searchResults.length > 0 && (
-        <div className="absolute left-0 right-0 top-full z-50 mt-2 max-h-96 overflow-y-auto rounded-xl bg-white text-ink shadow-[0_16px_40px_-12px_rgba(43,29,20,0.4)] ring-1 ring-line">
+        <div className="absolute left-0 right-0 top-full z-50 mt-2 max-h-96 overflow-y-auto overscroll-contain rounded-xl bg-white text-ink shadow-[0_16px_40px_-12px_rgba(43,29,20,0.4)] ring-1 ring-line">
           {searchResults.map(product => (
             <Link
               key={product.id}
@@ -123,7 +130,7 @@ function SearchBox({ variant }: { variant: 'desktop' | 'mobile' }) {
                 <SmartImage src={productImage(product.image)} alt="" fill sizes="56px" className="object-contain mix-blend-multiply" />
               </div>
               <div className="min-w-0 flex-1">
-                <h4 className="truncate text-sm font-semibold">{product.name}</h4>
+                <p className="truncate text-sm font-semibold">{product.name}</p>
                 <p className="text-sm font-bold text-accent tabular-nums">
                   {formatPrice(pixPrice(product.price))}{hasPixDiscount && <> <span className="text-xs font-semibold text-ink-soft">no Pix</span></>}
                 </p>
@@ -162,7 +169,8 @@ export default function Header() {
 
       <AnnouncementBar />
 
-      <header className="sticky top-0 z-[65] border-b border-line bg-white">
+      {/* Camadas: topo fixo (66) > faixa da busca no celular (65) > menu de categorias (64, CategoryNav) */}
+      <header className="sticky top-0 z-[66] border-b border-line bg-white">
         <div className="container mx-auto flex h-16 items-center gap-3 px-4 md:h-20 md:gap-8">
           <button
             onClick={() => setIsSidebarOpen(prev => !prev)}
@@ -225,9 +233,10 @@ export default function Header() {
       </header>
 
       {/* Busca de largura total no mobile (padrão da referência) */}
-      {/* A faixa inteira é a busca: um toque em qualquer ponto dela abre o campo e o teclado */}
+      {/* A faixa inteira é a busca: um toque em qualquer ponto dela abre o campo e o teclado.
+          Fica numa camada acima do menu de categorias para a lista de resultados abrir por cima dele */}
       <div
-        className={`${campaign ? 'bg-campaign' : 'bg-primary'} cursor-text px-4 md:hidden`}
+        className={`${campaign ? 'bg-campaign' : 'bg-primary'} relative z-[65] cursor-text px-4 md:hidden`}
         onClick={(e) => {
           if (e.target === e.currentTarget) document.getElementById('busca-mobile')?.focus();
         }}
