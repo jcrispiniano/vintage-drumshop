@@ -3,7 +3,7 @@
 import SmartImage from '@/components/SmartImage';
 import { ShoppingCart, Heart, Search, Menu, Instagram } from 'lucide-react';
 import Link from 'next/link';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { Product, campaign, formatPrice, contactInfo, hasPixDiscount, headerLogo, productImage, productPath, pixPrice, soldOutLast } from '@/lib/products';
 import { useProductsStore } from '@/lib/productsStore';
 import { searchScore } from '@/lib/productText';
@@ -38,6 +38,7 @@ const redirectMap: { [key: string]: string } = {
 };
 
 function SearchBox({ variant }: { variant: 'desktop' | 'mobile' }) {
+  const inputRef = useRef<HTMLInputElement>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [searchResults, setSearchResults] = useState<Product[]>([]);
   const [showSearchResults, setShowSearchResults] = useState(false);
@@ -80,8 +81,11 @@ function SearchBox({ variant }: { variant: 'desktop' | 'mobile' }) {
     >
       <label htmlFor={`busca-${variant}`} className="sr-only">Buscar produtos</label>
       <input
+        ref={inputRef}
         id={`busca-${variant}`}
+        name="q"
         type="search"
+        enterKeyHint="search"
         autoComplete="off"
         placeholder="Olá, o que você procura?"
         value={searchTerm}
@@ -94,16 +98,27 @@ function SearchBox({ variant }: { variant: 'desktop' | 'mobile' }) {
             : 'w-full rounded-md border border-line bg-paper px-4 py-2.5 pr-10 text-sm text-ink placeholder:text-ink-soft outline-none transition focus:border-accent focus:bg-white focus-visible:ring-2 focus-visible:ring-accent/35'
         }
       />
+      {/* Com a busca vazia, a lupa não tem o que buscar: abre o campo (e o teclado, no celular) */}
       <button
         type="submit"
         aria-label="Buscar"
+        onClick={(e) => {
+          if (searchTerm.trim()) return;
+          e.preventDefault();
+          inputRef.current?.focus();
+        }}
         className={`absolute right-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center ${isMobile ? 'text-cream' : 'text-ink-soft hover:text-accent'}`}
       >
-        <Search size={isMobile ? 22 : 18} />
+        <Search size={isMobile ? 22 : 18} aria-hidden />
       </button>
 
+      {/* Leitor de tela: avisa quantos resultados apareceram enquanto a pessoa digita */}
+      <p className="sr-only" aria-live="polite">
+        {showSearchResults ? (searchResults.length ? `${searchResults.length} ${searchResults.length === 1 ? 'resultado' : 'resultados'}` : 'Nenhum resultado') : ''}
+      </p>
+
       {showSearchResults && searchResults.length > 0 && (
-        <div className="absolute left-0 right-0 top-full z-50 mt-2 max-h-96 overflow-y-auto rounded-xl bg-white text-ink shadow-[0_16px_40px_-12px_rgba(43,29,20,0.4)] ring-1 ring-line">
+        <div className="absolute left-0 right-0 top-full z-50 mt-2 max-h-96 overflow-y-auto overscroll-contain rounded-xl bg-white text-ink shadow-[0_16px_40px_-12px_rgba(43,29,20,0.4)] ring-1 ring-line">
           {searchResults.map(product => (
             <Link
               key={product.id}
@@ -115,7 +130,7 @@ function SearchBox({ variant }: { variant: 'desktop' | 'mobile' }) {
                 <SmartImage src={productImage(product.image)} alt="" fill sizes="56px" className="object-contain mix-blend-multiply" />
               </div>
               <div className="min-w-0 flex-1">
-                <h4 className="truncate text-sm font-semibold">{product.name}</h4>
+                <p className="truncate text-sm font-semibold">{product.name}</p>
                 <p className="text-sm font-bold text-accent tabular-nums">
                   {formatPrice(pixPrice(product.price))}{hasPixDiscount && <> <span className="text-xs font-semibold text-ink-soft">no Pix</span></>}
                 </p>
@@ -154,7 +169,8 @@ export default function Header() {
 
       <AnnouncementBar />
 
-      <header className="sticky top-0 z-[65] border-b border-line bg-white">
+      {/* Camadas: topo fixo (66) > faixa da busca no celular (65) > menu de categorias (64, CategoryNav) */}
+      <header className="sticky top-0 z-[66] border-b border-line bg-white">
         <div className="container mx-auto flex h-16 items-center gap-3 px-4 md:h-20 md:gap-8">
           <button
             onClick={() => setIsSidebarOpen(prev => !prev)}
@@ -217,7 +233,14 @@ export default function Header() {
       </header>
 
       {/* Busca de largura total no mobile (padrão da referência) */}
-      <div className={`${campaign ? 'bg-campaign' : 'bg-primary'} px-4 md:hidden`}>
+      {/* A faixa inteira é a busca: um toque em qualquer ponto dela abre o campo e o teclado.
+          Fica numa camada acima do menu de categorias para a lista de resultados abrir por cima dele */}
+      <div
+        className={`${campaign ? 'bg-campaign' : 'bg-primary'} relative z-[65] cursor-text px-4 md:hidden`}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) document.getElementById('busca-mobile')?.focus();
+        }}
+      >
         <SearchBox variant="mobile" />
       </div>
     </>
