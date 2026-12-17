@@ -3,7 +3,7 @@
 import SmartImage from '@/components/SmartImage';
 import { ShoppingCart, Heart, Search, Menu, Instagram } from 'lucide-react';
 import Link from 'next/link';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { Product, campaign, formatPrice, contactInfo, hasPixDiscount, headerLogo, productImage, productPath, pixPrice, soldOutLast } from '@/lib/products';
 import { useProductsStore } from '@/lib/productsStore';
 import { searchScore } from '@/lib/productText';
@@ -38,6 +38,7 @@ const redirectMap: { [key: string]: string } = {
 };
 
 function SearchBox({ variant }: { variant: 'desktop' | 'mobile' }) {
+  const inputRef = useRef<HTMLInputElement>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [searchResults, setSearchResults] = useState<Product[]>([]);
   const [showSearchResults, setShowSearchResults] = useState(false);
@@ -80,6 +81,7 @@ function SearchBox({ variant }: { variant: 'desktop' | 'mobile' }) {
     >
       <label htmlFor={`busca-${variant}`} className="sr-only">Buscar produtos</label>
       <input
+        ref={inputRef}
         id={`busca-${variant}`}
         type="search"
         autoComplete="off"
@@ -94,9 +96,15 @@ function SearchBox({ variant }: { variant: 'desktop' | 'mobile' }) {
             : 'w-full rounded-md border border-line bg-paper px-4 py-2.5 pr-10 text-sm text-ink placeholder:text-ink-soft outline-none transition focus:border-accent focus:bg-white focus-visible:ring-2 focus-visible:ring-accent/35'
         }
       />
+      {/* Com a busca vazia, a lupa não tem o que buscar: abre o campo (e o teclado, no celular) */}
       <button
         type="submit"
         aria-label="Buscar"
+        onClick={(e) => {
+          if (searchTerm.trim()) return;
+          e.preventDefault();
+          inputRef.current?.focus();
+        }}
         className={`absolute right-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center ${isMobile ? 'text-cream' : 'text-ink-soft hover:text-accent'}`}
       >
         <Search size={isMobile ? 22 : 18} />
@@ -217,7 +225,13 @@ export default function Header() {
       </header>
 
       {/* Busca de largura total no mobile (padrão da referência) */}
-      <div className={`${campaign ? 'bg-campaign' : 'bg-primary'} px-4 md:hidden`}>
+      {/* A faixa inteira é a busca: um toque em qualquer ponto dela abre o campo e o teclado */}
+      <div
+        className={`${campaign ? 'bg-campaign' : 'bg-primary'} cursor-text px-4 md:hidden`}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) document.getElementById('busca-mobile')?.focus();
+        }}
+      >
         <SearchBox variant="mobile" />
       </div>
     </>
