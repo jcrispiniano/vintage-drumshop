@@ -1,6 +1,7 @@
 import { loadFont } from "@remotion/fonts";
 import { staticFile } from "remotion";
 import cenasJson from "./cenas.json";
+import locucao from "./locucao.json";
 
 // Mesmas fontes e cores do site (app/globals.css). As fontes ficam na pasta public/fonts
 // (licença OFL) para o vídeo renderizar sem depender da internet.
@@ -30,6 +31,14 @@ export type NomeCena = keyof typeof cenasJson.cenas;
 
 export const FPS = cenasJson.fps;
 export const FRAMES_POR_TEMPO = Math.round((FPS * 60) / cenasJson.bpm);
+
+/** Duração de cada fala em frames (src/locucao.json, gerado por scripts/locucao.py). */
+export const framesDaFala = (nome: string) =>
+  Math.ceil(((locucao as Record<string, number>)[nome] ?? 0) * FPS);
+
+/** No fecho, "Porque clássico é eterno" entra depois de "Vintage." e de uma pausa dramática. */
+export const frameDoSlogan = () =>
+  cenasJson.cenas.fecho.voz + framesDaFala("fecho") + cenasJson.cenas.fecho.pausa;
 
 export const cenasDa = (versao: Versao) =>
   cenasJson.versoes[versao].map((nome) => {

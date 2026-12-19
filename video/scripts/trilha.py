@@ -81,6 +81,24 @@ class Bateria:
         return filtro(x, "highpass", 2000) * 0.25
 
 
+LOCUCAO = json.load(open(os.path.join(AQUI, "src", "locucao.json")))
+
+
+def frame_slogan():
+    """Frame (dentro da cena de fecho) em que entra "Porque clássico é eterno"."""
+    c = CFG["cenas"]["fecho"]
+    return c["voz"] + int(np.ceil(LOCUCAO["fecho"] * FPS)) + c["pausa"]
+
+
+def coloca(pista, nome, tempo_cena, frame):
+    a, sr = sf.read(os.path.join(AQUI, "public", "audio", f"voz-{nome}.wav"), dtype="float64")
+    if a.ndim > 1: a = a.mean(axis=1)
+    if sr != SR: a = resample_poly(a, SR // 1000, sr // 1000)
+    i = int((tempo_cena * BEAT + frame / FPS) * SR)
+    fim = min(len(pista), i + len(a))
+    pista[i:fim] += a[: fim - i]
+
+
 def montar(versao):
     cenas = CFG["versoes"][versao]
     tempos_total = sum(CFG["cenas"][c]["tempos"] for c in cenas)
@@ -136,11 +154,12 @@ def montar(versao):
         elif nome == "fecho":
             toca(bat.prato(4.0), b, 1.0); toca(bat.bumbo(), b, 1.1); toca(bat.caixa(), b, 0.5)
         # locução
-        arq = os.path.join(AQUI, "public", "audio", f"voz-{nome}.wav")
-        a, sr = sf.read(arq, dtype="float64")
-        if sr != SR: a = resample_poly(a, SR // 1000, sr // 1000)
-        i = int((b * BEAT + CFG["cenas"][nome]["voz"] / FPS) * SR)
-        voz[i : i + len(a)] += a[: total - i]
+        coloca(voz, nome, b, CFG["cenas"][nome]["voz"])
+        if nome == "fecho":
+            # "Vintage." ... pausa dramática ... "Porque clássico é eterno."
+            f2 = frame_slogan()
+            coloca(voz, "slogan", b, f2)
+            toca(bat.tom(70), b + f2 / FRAMES_POR_TEMPO, 0.55)
         b += n
 
     # sala: reverb curto e quente

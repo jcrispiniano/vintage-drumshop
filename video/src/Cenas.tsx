@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Img, interpolate, random, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Fio, Flash, Linha, Selo, Vinheta, clamp, useEntrada } from "./componentes";
-import { cor, display, texto, type Versao } from "./estilo";
+import { cor, display, frameDoSlogan, framesDaFala, texto, type Versao } from "./estilo";
 
 /* 1. Gancho: prato Istanbul girando devagar e a frase entrando junto com a voz */
 export const Hook: React.FC<{ voz: number }> = ({ voz }) => {
@@ -200,6 +200,10 @@ export const Fecho: React.FC<{ voz: number; versao: Versao }> = ({ voz, versao }
   const logo = useEntrada(0, 13, 0.8);
   const brilho = interpolate(frame, [8, 34], [-60, 160], clamp);
   const natal = versao === "natal";
+  // Pausa dramática: "Vintage," entra sozinho; o resto da frase só depois da pausa (cenas.json)
+  const slogan = frameDoSlogan();
+  const eterno = slogan + Math.round(framesDaFala("slogan") * 0.55);
+  const fimSlogan = slogan + framesDaFala("slogan");
   return (
     <AbsoluteFill style={{ background: `radial-gradient(ellipse 80% 65% at 50% 40%, ${cor.paper} 0%, ${cor.cream} 60%, #D9C4A3 100%)` }}>
       <AbsoluteFill style={{ alignItems: "center", paddingTop: natal ? 250 : 290 }}>
@@ -219,12 +223,12 @@ export const Fecho: React.FC<{ voz: number; versao: Versao }> = ({ voz, versao }
       </AbsoluteFill>
       <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 300 }}>
         <Linha inicio={voz} tamanho={112} cor={cor.ink} estilo={{ textAlign: "center" }}>Vintage,</Linha>
-        <Linha inicio={voz + 22} tamanho={112} cor={cor.mogno} estilo={{ textAlign: "center" }}>porque clássico</Linha>
-        <Linha inicio={voz + 42} tamanho={112} cor={cor.ink} estilo={{ textAlign: "center" }}>é eterno</Linha>
+        <Linha inicio={slogan} tamanho={112} cor={cor.mogno} estilo={{ textAlign: "center" }}>porque clássico</Linha>
+        <Linha inicio={eterno} tamanho={112} cor={cor.ink} estilo={{ textAlign: "center" }}>é eterno</Linha>
         <div style={{ margin: "40px 0 34px", display: "flex", justifyContent: "center" }}>
-          <Fio inicio={voz + 62} largura={220} cor={cor.brass} altura={4} />
+          <Fio inicio={fimSlogan} largura={220} cor={cor.brass} altura={4} />
         </div>
-        <div style={{ textAlign: "center", opacity: interpolate(frame, [voz + 66, voz + 78], [0, 1], clamp), transform: `translateY(${interpolate(frame, [voz + 66, voz + 78], [16, 0], clamp)}px)` }}>
+        <div style={{ textAlign: "center", opacity: interpolate(frame, [fimSlogan + 4, fimSlogan + 16], [0, 1], clamp), transform: `translateY(${interpolate(frame, [fimSlogan + 4, fimSlogan + 16], [16, 0], clamp)}px)` }}>
           <div style={{ fontFamily: texto, fontWeight: 800, fontSize: 52, color: cor.ink }}>vintagedrumshop.com.br</div>
           <div style={{ marginTop: 10, fontFamily: texto, fontWeight: 600, fontSize: 40, color: cor.inkSoft }}>@vintage.drumshop</div>
         </div>

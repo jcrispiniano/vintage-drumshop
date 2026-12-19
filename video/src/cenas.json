@@ -2,18 +2,65 @@
   "bpm": 90,
   "fps": 30,
   "versoes": {
-    "classico": ["hook", "baterias", "pratos", "caixas", "baquetas", "curadoria", "pedido", "fecho"],
-    "natal": ["hook", "baterias", "pratos", "caixas", "baquetas", "curadoria", "pedido", "natal", "fecho"]
+    "classico": [
+      "hook",
+      "baterias",
+      "pratos",
+      "caixas",
+      "baquetas",
+      "curadoria",
+      "pedido",
+      "fecho"
+    ],
+    "natal": [
+      "hook",
+      "baterias",
+      "pratos",
+      "caixas",
+      "baquetas",
+      "curadoria",
+      "pedido",
+      "natal",
+      "fecho"
+    ]
   },
   "cenas": {
-    "hook": { "tempos": 4, "voz": 6 },
-    "baterias": { "tempos": 2, "voz": 3 },
-    "pratos": { "tempos": 2, "voz": 3 },
-    "caixas": { "tempos": 2, "voz": 3 },
-    "baquetas": { "tempos": 2, "voz": 3 },
-    "curadoria": { "tempos": 4, "voz": 4 },
-    "pedido": { "tempos": 8, "voz": 8 },
-    "natal": { "tempos": 6, "voz": 6 },
-    "fecho": { "tempos": 10, "voz": 16 }
+    "hook": {
+      "tempos": 4,
+      "voz": 6
+    },
+    "baterias": {
+      "tempos": 2,
+      "voz": 3
+    },
+    "pratos": {
+      "tempos": 2,
+      "voz": 3
+    },
+    "caixas": {
+      "tempos": 2,
+      "voz": 3
+    },
+    "baquetas": {
+      "tempos": 2,
+      "voz": 3
+    },
+    "curadoria": {
+      "tempos": 4,
+      "voz": 4
+    },
+    "pedido": {
+      "tempos": 8,
+      "voz": 8
+    },
+    "natal": {
+      "tempos": 6,
+      "voz": 6
+    },
+    "fecho": {
+      "tempos": 10,
+      "voz": 14,
+      "pausa": 24
+    }
   }
 }
