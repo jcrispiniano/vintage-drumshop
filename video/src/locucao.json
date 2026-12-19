@@ -1,11 +1,12 @@
 {
-  "hook": 1.941,
-  "baterias": 0.96,
-  "pratos": 0.725,
-  "caixas": 0.832,
-  "baquetas": 0.917,
-  "curadoria": 2.027,
-  "pedido": 4.267,
-  "natal": 2.496,
-  "fecho": 2.176
+  "hook": 1.649,
+  "baterias": 0.883,
+  "pratos": 0.577,
+  "caixas": 0.621,
+  "baquetas": 0.762,
+  "curadoria": 1.629,
+  "pedido": 3.855,
+  "natal": 2.652,
+  "fecho": 0.662,
+  "slogan": 1.663
 }
