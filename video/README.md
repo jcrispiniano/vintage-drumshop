@@ -25,10 +25,9 @@ As cenas e o tempo de cada uma ficam em `src/cenas.json`, em tempos musicais (90
 cd video
 npm install
 
-# 1. Locução (Kokoro, modelo aberto que roda local). Baixe kokoro-v1.0.onnx e voices-v1.0.bin de
-#    https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0 para uma pasta.
-pip install kokoro-onnx soundfile
-python scripts/locucao.py <pasta-do-modelo>
+# 1. Locução (voz neural Antonio, pt-BR, do Microsoft Edge; grátis e sem chave). Precisa do ffmpeg.
+pip install edge-tts numpy
+python scripts/locucao.py
 
 # 2. Trilha de bateria + mixagem com a locução
 pip install numpy scipy soundfile
@@ -45,7 +44,7 @@ Os passos 1 e 2 só são necessários se o texto ou o tempo das cenas mudar: os 
 ## Direitos de uso
 
 - **Remotion:** grátis para empresas com até 3 pessoas. Acima disso, é preciso a licença da empresa (remotion.dev/license).
-- **Voz:** Kokoro (Apache 2.0), uso comercial liberado.
+- **Voz:** Antonio (pt-BR-AntonioNeural), gerada pelo serviço de leitura em voz alta do Microsoft Edge via edge-tts. É grátis, mas não tem licença comercial formal da Microsoft. Para uma campanha paga grande, vale regravar com um locutor ou um serviço de voz licenciado.
 - **Trilha:** sintetizada do zero em `scripts/trilha.py`, original, sem samples de terceiros.
 - **Fontes:** Oswald e Inter (SIL Open Font License, em `public/fonts/`), as mesmas do site.
 - **Fotos e logo:** do próprio site da Vintage.
