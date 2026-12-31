@@ -714,12 +714,12 @@ export function formatPrice(price: number): string {
 }
 
 // Condições comerciais exibidas na loja (benefícios, cards, carrinho, orçamentos e descrições do Google).
-// Hoje: sem desconto no Pix e até 10x sem juros no cartão (Natal). Com `pixDiscount` em 0 o site esconde
-// tudo que fala de preço no Pix; para voltar a ter desconto, ponha o percentual (ex.: 0.05 = 5%).
-// Fora de campanha a condição costumava ser 5% no Pix ou até 6x sem juros.
+// Condição normal da loja: 5% no Pix ou até 6x sem juros. Em campanha, troque os números abaixo e preencha
+// `campaign` (Black November: 10% / 10x; Natal: sem desconto no Pix / 10x). Com `pixDiscount` em 0 o site
+// esconde tudo que fala de preço no Pix.
 export const paymentTerms = {
-  pixDiscount: 0,
-  maxInstallments: 10,
+  pixDiscount: 0.05,
+  maxInstallments: 6,
 };
 
 export type Campaign = {
@@ -734,17 +734,10 @@ export type Campaign = {
 
 /**
  * Campanha ativa: barra do topo, capa da home, faixa de benefícios e quadro do produto.
- * null = sem campanha (revise também `paymentTerms`).
+ * null = sem campanha (revise também `paymentTerms`). Exemplo, o Natal de 2026:
+ * { name: 'Natal Vintage', until: '24/12', theme: 'natal', banner: { src: '/fotos/natal-banner-pearl.jpg', alt: '...' } }
  */
-export const campaign: Campaign | null = {
-  name: 'Natal Vintage',
-  until: '24/12',
-  theme: 'natal',
-  banner: {
-    src: '/fotos/natal-banner-pearl.jpg',
-    alt: 'Natal na Vintage Drum Shop: promoção de até 10x sem juros. Bateria Pearl azul no palco, com árvore de Natal e presentes. Renove seu setup!',
-  },
-};
+export const campaign = null as Campaign | null;
 
 /**
  * Logo do cabeçalho: no Natal, a versão com gorro de Papai Noel no prato de ataque.
